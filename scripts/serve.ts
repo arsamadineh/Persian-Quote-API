@@ -1,5 +1,5 @@
 import { createAppEngine } from '../packages/core/src/app.ts';
-import { createBunHandler } from '../packages/core/src/adapters/bun.ts';
+import { createBunHandler } from 'tigh/adapters/bun';
 
 const engine = createAppEngine();
 const port = Number(process.env.PORT || 8787);

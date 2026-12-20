@@ -1,115 +1,129 @@
-import { engine } from '@/lib/core-engine'
-import { notFound } from 'next/navigation'
+import type { Metadata } from "next"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { PageHeader } from "@/components/page-header"
+import { fa, faDigits } from "@/lib/persian"
+import { APHORISMS_SLUG, ERA_NAMES, getPoet, worksOf } from "@/lib/poets"
 
-export const metadata = {
-  title: 'شاعر',
-}
+const PAGE_SIZE = 30
 
-const ERA_NAMES: Record<string, string> = {
-  pre_islamic: 'پیش از اسلام',
-  early_islamic: 'قرون نخستین اسلامی',
-  seljuk: 'دوره سلجوقی',
-  khwarazmian: 'دوره خوارزمشاهی',
-  ilkhanate: 'دوره ایلخانی',
-  timurid: 'دوره تیموری',
-  safavid: 'دوره صفوی',
-  afsharid_zand: 'افشاریه و زندیه',
-  qajar: 'دوره قاجار',
-  constitutional: 'دوره مشروطه',
-  pahlavi: 'دوره پهلوی',
-  contemporary: 'معاصر',
-}
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ page?: string }> }
 
 function formatDate(date: any): string | null {
   if (!date) return null
-  if (typeof date === 'number' || typeof date === 'string') {
-    return String(date)
-  }
-  if (typeof date === 'object') {
-    let text = ''
-    if (date.year_jalali) {
-      text = `${date.year_jalali} خورشیدی`
-    } else if (date.year_gregorian) {
-      text = `${date.year_gregorian} میلادی`
-    } else if (date.century_hijri) {
-      text = `سده ${date.century_hijri} هجری`
-    }
-    if (date.place) {
-      text = text ? `${text} (${date.place})` : date.place
-    }
-    return text || null
-  }
+  if (typeof date !== "object") return faDigits(date)
+  if (date.year_jalali) return `${faDigits(date.year_jalali)} خورشیدی`
+  if (date.year_gregorian) return `${faDigits(date.year_gregorian)} میلادی`
+  if (date.century_hijri) return `سده ${faDigits(date.century_hijri)} هجری`
   return null
 }
 
-export default async function PoetPage({
-  params,
-}: {
-  params: Promise<{ id: string }>
-}) {
-  const { id } = await params
-  const res = await engine.fetch(new Request(`http://localhost/v1/poets/${encodeURIComponent(id)}`))
-  if (!res.ok) notFound()
-  const poet = (await res.json()) as any
+const nameOf = (poet: any): string => (poet.slug === APHORISMS_SLUG ? "سخنان بزرگان" : poet.name_persian)
 
-  // Fetch poet's works
-  const worksRes = await engine.fetch(
-    new Request(`http://localhost/v1/works?poet=${encodeURIComponent(id)}&limit=10`)
-  )
-  const worksData = (await worksRes.json()) as any
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const poet = getPoet((await params).id) as any
+  if (!poet) return { title: "شاعر پیدا نشد" }
+  return {
+    title: nameOf(poet),
+    description:
+      poet.slug === APHORISMS_SLUG ? "سخنان کوتاه بزرگان به زبان فارسی." : `آثار ${poet.name_persian}. ${poet.bio_persian}`,
+    alternates: { canonical: `/poets/${poet.slug}` },
+  }
+}
 
-  const birthStr = formatDate(poet.birth)
-  const deathStr = formatDate(poet.death)
-  const eraStr = poet.era ? (ERA_NAMES[poet.era] || poet.era) : null
+const pageLink =
+  "inline-flex h-11 items-center rounded-md border border-border px-5 font-medium transition-colors hover:border-foreground/40"
+
+export default async function PoetPage({ params, searchParams }: Props) {
+  const poet = getPoet((await params).id) as any
+  if (!poet) notFound()
+
+  const aphorisms = poet.slug === APHORISMS_SLUG
+  const works = worksOf(poet.slug) as any[]
+  const pages = Math.max(1, Math.ceil(works.length / PAGE_SIZE))
+  const page = Math.min(pages, Math.max(1, Math.floor(Number((await searchParams).page)) || 1))
+  const birth = formatDate(poet.birth)
+  const death = formatDate(poet.death)
+  const facts = [
+    !aphorisms && ERA_NAMES[poet.era],
+    birth && `زادهٔ ${birth}`,
+    death && `درگذشتهٔ ${death}`,
+    `${fa(works.length)} ${aphorisms ? "سخن" : "اثر"}`,
+  ].filter(Boolean) as string[]
+  const pageHref = (n: number) => (n === 1 ? `/poets/${poet.slug}` : `/poets/${poet.slug}?page=${n}`)
 
   return (
-    <div className="min-h-screen bg-background text-foreground rtl">
-      <div className="container mx-auto px-4 py-12 max-w-3xl">
-        <nav className="mb-8 flex items-center gap-2 text-xs text-muted-foreground">
-          <a href="/" className="hover:text-foreground transition-colors">
-            صفحه اصلی
-          </a>
-          <span>/</span>
-          <span>{poet.name_persian}</span>
-        </nav>
+    <div className="bg-background">
+      <PageHeader
+        title={nameOf(poet)}
+        metre="U-- U-- U-- U--"
+        lead={
+          aphorisms
+            ? "سخنان کوتاه نویسندگان، اندیشمندان و چهره‌های تاریخی به زبان فارسی."
+            : poet.bio_persian
+        }
+      >
+        <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-field-muted">
+          {facts.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </PageHeader>
 
-        <header className="mb-10 border border-border rounded-lg p-8 bg-card/50 text-right">
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-            {poet.name_persian}
-          </h1>
-          {poet.name_english && (
-            <p className="text-sm text-muted-foreground font-mono mb-2">{poet.name_english}</p>
-          )}
-          <div className="flex flex-wrap gap-4 text-xs text-muted-foreground mb-4">
-            {eraStr && <span>{eraStr}</span>}
-            {birthStr && <span>تولد: {birthStr}</span>}
-            {deathStr && <span>وفات: {deathStr}</span>}
-            <span>تعداد ابیات: {poet.stats?.works_count ?? 0}</span>
-          </div>
-          <div className="prose prose-sm max-w-none text-muted-foreground leading-relaxed">
-            {poet.bio_persian ?? 'زندگی‌نامه و شرح احوال این شاعر به زودی تکمیل خواهد شد.'}
-          </div>
-        </header>
+      <div className="container mx-auto max-w-6xl px-4 py-10 md:py-14">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-kufi text-xl font-bold leading-relaxed md:text-2xl">{aphorisms ? "سخنان" : "آثار"}</h2>
+          <Link href="/poets" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+            همه شاعران
+          </Link>
+        </div>
 
-        <section className="mb-10">
-          <h2 className="text-xl font-semibold text-foreground mb-4">اشعار منتخب</h2>
-          {(worksData.items || []).map((w: any) => {
-            const lines = (w.stanzas || []).flat()
-            return (
-              <div key={w.id} className="border border-border rounded-lg p-5 bg-card/40 mb-4">
-                <h3 className="font-semibold text-foreground mb-2 text-right">
-                  <a href={`/p/${w.id}`} className="hover:text-primary transition-colors">
-                    {w.title}
-                  </a>
-                </h3>
-                <div className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line" dir="rtl" lang="fa">
-                  {lines.slice(0, 2).join('\n')}
-                  {lines.length > 2 && <span> …</span>}
+        <ul className="divide-y divide-border border-y border-border">
+          {works.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((w) => (
+            <li key={w.id}>
+              <Link
+                href={`/p/${encodeURIComponent(w.id)}`}
+                className="group block px-2 py-5 transition-colors hover:bg-secondary/60 sm:px-4"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 className="font-semibold group-hover:text-primary">{faDigits(w.title)}</h3>
+                  <span className="text-sm text-muted-foreground">{aphorisms ? w.poet_name : w.collection_title}</span>
                 </div>
-              </div>
-            )
-          })}
-        </section>
+                <div
+                  className={`mt-1 grid gap-x-10 font-naskh text-lg leading-loose text-foreground/85 ${aphorisms ? "" : "md:grid-cols-2"}`}
+                >
+                  {((w.stanzas ?? []).flat() as string[]).slice(0, 2).map((line, i) => (
+                    <p key={i} className="line-clamp-2">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {pages > 1 && (
+          <nav aria-label="صفحه‌ها" className="mt-8 flex items-center justify-between gap-4">
+            {page > 1 ? (
+              <Link href={pageHref(page - 1)} className={pageLink}>
+                صفحه قبل
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="text-sm text-muted-foreground">
+              صفحه {fa(page)} از {fa(pages)}
+            </span>
+            {page < pages ? (
+              <Link href={pageHref(page + 1)} className={pageLink}>
+                صفحه بعد
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )}
       </div>
     </div>
   )

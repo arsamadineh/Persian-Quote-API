@@ -17,6 +17,8 @@ interface CodeBlockProps {
   className?: string
   /** ارتفاع حداکثری برای اسکرول داخلی؛ پیش‌فرض بدون محدودیت */
   maxHeight?: string
+  /** متن بلند را به جای اسکرول افقی می‌شکند */
+  wrap?: boolean
 }
 
 export function CodeBlock({
@@ -27,6 +29,7 @@ export function CodeBlock({
   liveUrl,
   className,
   maxHeight,
+  wrap,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false)
   const [platform, setPlatform] = useState<"mac" | "other">("other")
@@ -61,46 +64,41 @@ export function CodeBlock({
       )}
     >
       {/* سربرگ */}
-      <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 bg-stone-900 border-b border-stone-800 text-[11px] sm:text-xs">
+      <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 bg-stone-900 border-b border-stone-800 text-[13px]">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <div className="flex items-center gap-1 shrink-0">
-            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-red-500/70" />
-            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-500/70" />
-            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500/70" />
-          </div>
           {filename ? (
             <span className="font-mono text-stone-300 truncate">{filename}</span>
           ) : label ? (
             <span className="text-stone-400 flex items-center gap-1.5">
-              <Terminal className="w-3 h-3" />
+              <Terminal className="size-4" />
               {label}
             </span>
           ) : null}
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-stone-500 font-mono text-[10px] sm:text-[11px] uppercase">{language}</span>
+          <span className="text-stone-400 font-mono text-[13px] uppercase">{language}</span>
           {liveUrl && (
             <a
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-stone-400 hover:text-amber-400 transition-colors rounded-md p-1 flex items-center gap-1"
+              className="text-stone-400 hover:text-white transition-colors flex size-8 items-center justify-center rounded-md"
               title="باز کردن در تب جدید"
             >
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="size-4" />
             </a>
           )}
           <button
             type="button"
             onClick={handleCopy}
-            className="text-stone-400 hover:text-amber-400 transition-colors rounded-md p-1 flex items-center gap-1"
+            className="text-stone-400 hover:text-white transition-colors flex size-8 items-center justify-center rounded-md"
             title={`کپی (${platform === "mac" ? "⌘" : "Ctrl"} C)`}
             aria-label="کپی کد"
           >
             {copied ? (
-              <Check className="w-3 h-3 text-emerald-400" />
+              <Check className="size-4 text-emerald-400" />
             ) : (
-              <Copy className="w-3 h-3" />
+              <Copy className="size-4" />
             )}
           </button>
         </div>
@@ -110,17 +108,17 @@ export function CodeBlock({
       <pre
         dir="ltr"
         className={cn(
-          "p-3 sm:p-4 overflow-x-auto text-[11px] sm:text-[13px] font-mono leading-relaxed text-left",
+          "p-3 sm:p-4 overflow-x-auto text-[13px] font-mono leading-relaxed text-left",
           copied && "ring-1 ring-emerald-500/30 transition-shadow"
         )}
         style={maxHeight ? { maxHeight, overflowY: "auto" } : undefined}
       >
-        <code className="block whitespace-pre">{code}</code>
+        <code className={cn("block", wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre")}>{code}</code>
       </pre>
 
       {/* بج کپی موفق */}
       {copied && (
-        <div className="pointer-events-none absolute top-9 right-3 sm:top-10 sm:right-4 bg-emerald-600 text-white text-[10px] sm:text-xs px-2 py-0.5 rounded animate-cmdbar-fade">
+        <div className="pointer-events-none absolute top-9 right-3 sm:top-10 sm:right-4 bg-emerald-600 text-white text-[13px] px-2 py-0.5 rounded animate-cmdbar-fade">
           کپی شد
         </div>
       )}
@@ -128,13 +126,13 @@ export function CodeBlock({
   )
 }
 
-/** نسخه جمع‌وجور با ارتفاع کم و بدون حاشیه — مناسب برای جدول‌ها یا لیست‌ها */
+/** نسخه جمع‌وجور با ارتفاع کم و بدون حاشیه، مناسب برای جدول‌ها یا لیست‌ها */
 export function InlineCode({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <code
       dir="ltr"
       className={cn(
-        "bg-muted border border-border/70 text-foreground rounded px-1.5 py-0.5 text-[12px] font-mono inline-block align-baseline",
+        "bg-muted border border-border/70 text-foreground rounded px-1.5 py-0.5 text-[13px] font-mono inline-block align-baseline",
         className
       )}
     >

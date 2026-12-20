@@ -1,16 +1,16 @@
 import Link from "next/link"
-import { Github, Twitter, Send, Mail, ArrowUpRight, Code, BookOpen, History, Globe, Terminal } from "lucide-react"
+import { Github, Twitter, Send, Mail, ArrowUpRight, Code, BookOpen, History, Globe, Terminal, Users } from "lucide-react"
 
 export function Footer() {
   const shamsiYear = "۱۴۰۵"
 
   return (
-    <footer className="border-t border-border bg-background mt-16 text-xs text-muted-foreground">
+    <footer className="border-t border-border bg-background text-sm text-muted-foreground">
       <div className="container mx-auto px-4 sm:px-6 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 mb-8">
           {/* معرفی پروژه */}
           <div className="sm:col-span-2 lg:col-span-5 flex flex-col gap-3">
-            <Link href="/" className="inline-block text-foreground font-bold text-base hover:text-foreground/80 transition-colors">
+            <Link href="/" className="inline-block text-foreground font-kufi font-bold text-base hover:text-foreground/80 transition-colors">
               رابط برنامه‌نویسی ادبیات فارسی
             </Link>
             <p className="leading-relaxed max-w-md">
@@ -22,7 +22,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="گیت‌هاب"
-                className="w-8 h-8 rounded-md border border-border flex items-center justify-center hover:text-foreground hover:border-foreground/60 transition-colors"
+                className="w-10 h-10 rounded-md border border-border flex items-center justify-center hover:text-foreground hover:border-foreground/60 transition-colors"
               >
                 <Github className="w-3.5 h-3.5" />
               </a>
@@ -31,7 +31,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (توییتر)"
-                className="w-8 h-8 rounded-md border border-border flex items-center justify-center hover:text-foreground hover:border-foreground/60 transition-colors"
+                className="w-10 h-10 rounded-md border border-border flex items-center justify-center hover:text-foreground hover:border-foreground/60 transition-colors"
               >
                 <Twitter className="w-3.5 h-3.5" />
               </a>
@@ -40,14 +40,14 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="تلگرام"
-                className="w-8 h-8 rounded-md border border-border flex items-center justify-center hover:text-foreground hover:border-foreground/60 transition-colors"
+                className="w-10 h-10 rounded-md border border-border flex items-center justify-center hover:text-foreground hover:border-foreground/60 transition-colors"
               >
                 <Send className="w-3.5 h-3.5" />
               </a>
               <a
                 href="mailto:contact@arsamadineh.ir"
                 aria-label="ایمیل"
-                className="w-8 h-8 rounded-md border border-border flex items-center justify-center hover:text-foreground hover:border-foreground/60 transition-colors"
+                className="w-10 h-10 rounded-md border border-border flex items-center justify-center hover:text-foreground hover:border-foreground/60 transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
               </a>
@@ -64,6 +64,12 @@ export function Footer() {
                 <Link href="/docs" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5" />
                   راهنمای اندپوینت‌ها
+                </Link>
+              </li>
+              <li>
+                <Link href="/poets" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5" />
+                  فهرست شاعران
                 </Link>
               </li>
               <li>
@@ -134,11 +140,11 @@ export function Footer() {
         </div>
 
         {/* نوار کپی‌رایت و حقوقی */}
-        <div className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+        <div className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <p>
             <span>© {shamsiYear}</span>
             <span className="mx-1.5">·</span>
-            <span>پایگاه داده متن‌باز تحت پروانه MIT</span>
+            <span>کد متن‌باز با مجوز MIT</span>
           </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-foreground transition-colors">

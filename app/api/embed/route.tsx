@@ -30,6 +30,11 @@ function esc(s: unknown): string {
     .replace(/'/g, "&#39;");
 }
 
+// مقدار ناشناخته به گزینهٔ نخست برمی‌گردد.
+function own(options: Record<string, string>, key: string): string {
+  return Object.hasOwn(options, key) ? options[key] : (Object.values(options)[0] ?? "")
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
 
@@ -42,7 +47,8 @@ export async function GET(request: NextRequest) {
   const showSource = searchParams.get("source") !== "false"
   const showCategory = searchParams.get("category_badge") !== "false"
   const autoRefresh = searchParams.get("auto_refresh") === "true"
-  const refreshInterval = Number.parseInt(searchParams.get("refresh_interval") || "30000")
+  // مقدار نامعتبر یا خیلی کوچک صفحه را پیوسته بارگذاری می‌کرد.
+  const refreshInterval = Math.min(3_600_000, Math.max(10_000, Number.parseInt(searchParams.get("refresh_interval") || "", 10) || 30_000))
 
   // Gather quotes from the canonical store (includes all integrated corpora)
   let allQuotes: any[] = [];
@@ -118,200 +124,64 @@ export async function GET(request: NextRequest) {
     category: raw.category,
   }
 
-  // Generate CSS based on theme
-  const themeStyles = {
-    default: `
-      background: var(--card, white);
-      border: 1px solid var(--border, #e7e5e4);
-      color: var(--foreground, #1c1917);
-    `,
-    elegant: `
-      background: linear-gradient(135deg, #fdf6e2 0%, #f7e1b5 100%);
-      border: 1px solid #d97706;
-      color: #78350f;
-    `,
-    minimal: `
-      background: var(--background, white);
-      border: 1px solid var(--border, #e5e7eb);
-      color: var(--foreground, #111827);
-    `,
-    classic: `
-      background: linear-gradient(to bottom, #fffbeb 0%, #fef3c7 100%);
-      border: 1px solid #d97706;
-      color: #78350f;
-    `,
-    modern: `
-      background: linear-gradient(to right, #f8fafc 0%, #f1f5f9 100%);
-      border: 1px solid #cbd5e1;
-      color: #1e293b;
-    `,
+  // هر قالب فقط رنگ‌ها را عوض می‌کند؛ چیدمان یکسان است.
+  const themes: Record<string, string> = {
+    default: "--bg:#ffffff;--fg:#1c1917;--soft:#78716c;--line:#e7e5e4;--accent:#b45309;--edge:1px solid #e7e5e4",
+    classic: "--bg:#fdf6e3;--fg:#44291a;--soft:#7c5f45;--line:#e6d5b0;--accent:#92400e;--edge:1px solid #e6d5b0",
+    elegant: "--bg:#1c1917;--fg:#fafaf9;--soft:#d6d3d1;--line:#44403c;--accent:#f59e0b;--edge:0",
+    minimal: "--bg:transparent;--fg:#1c1917;--soft:#78716c;--line:#e7e5e4;--accent:#b45309;--edge:0",
+    modern: "--bg:#f59e0b;--fg:#1c1917;--soft:#44291a;--line:#d97706;--accent:#1c1917;--edge:0",
+  }
+  const sizes: Record<string, string> = {
+    small: "--w:320px;--pad:20px;--verse:17px",
+    medium: "--w:420px;--pad:28px;--verse:20px",
+    large: "--w:540px;--pad:40px;--verse:25px",
   }
 
-  const sizeStyles = {
-    small: "max-width: 320px; padding: 16px; font-size: 14px;",
-    medium: "max-width: 400px; padding: 24px; font-size: 16px;",
-    large: "max-width: 500px; padding: 32px; font-size: 18px;",
-  }
-
-  // Generate HTML widget
-  const html = `
-<!DOCTYPE html>
+  // نام کلاس‌ها بخشی از قرارداد عمومی ویجت‌اند و نباید عوض شوند.
+  // نشانی سایت میزبان پشت پروکسی ممکن است داخلی باشد؛ پیوند همیشه به دامنهٔ اصلی می‌رود.
+  const html = `<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Persian Quote Widget</title>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>شعر فارسی</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      background: transparent;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-
-    .persian-quote-widget {
-      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
-      direction: rtl;
-      text-align: right;
-      line-height: 1.8;
-      ${themeStyles[theme as keyof typeof themeStyles] || themeStyles.default}
-      ${sizeStyles[size as keyof typeof sizeStyles] || sizeStyles.medium}
-      border-radius: 12px;
-      margin: 0 auto;
-      box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.05);
-    }
-    
-    .quote-icon {
-      text-align: center;
-      margin-bottom: 12px;
-      color: #d97706;
-      font-size: 24px;
-    }
-    
-    .quote-text {
-      text-align: center;
-      margin-bottom: 16px;
-      font-weight: 500;
-      line-height: 1.8;
-      white-space: pre-wrap;
-    }
-    
-    .quote-english {
-      text-align: center;
-      margin-bottom: 16px;
-      font-style: italic;
-      color: #6b7280;
-      font-size: 0.9em;
-      direction: ltr;
-    }
-    
-    .quote-poet {
-      text-align: center;
-      margin-bottom: 16px;
-      color: #d97706;
-      font-weight: 600;
-    }
-    
-    .quote-poet-english {
-      text-align: center;
-      margin-bottom: 16px;
-      color: #6b7280;
-      font-size: 0.9em;
-      direction: ltr;
-    }
-    
-    .quote-meta {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    
-    .quote-badge {
-      background: rgba(0, 0, 0, 0.05);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.75em;
-      border: 1px solid rgba(0, 0, 0, 0.05);
-    }
-    
-    .quote-attribution {
-      text-align: center;
-      padding-top: 16px;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-      font-size: 0.75em;
-      color: #6b7280;
-    }
-    
-    .quote-attribution a {
-      color: #d97706;
-      text-decoration: none;
-    }
-    
-    .quote-attribution a:hover {
-      text-decoration: underline;
-    }
-    
-    .refresh-btn {
-      display: block;
-      margin: 16px auto 0;
-      background: #d97706;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.9em;
-      transition: background 0.2s;
-    }
-    
-    .refresh-btn:hover {
-      background: #b45309;
-    }
+    @font-face { font-family: Vazirmatn; font-weight: 400; font-display: swap; src: url(/fonts/Vazirmatn-Regular.ttf) format("truetype"); }
+    @font-face { font-family: Vazirmatn; font-weight: 600; font-display: swap; src: url(/fonts/Vazirmatn-SemiBold.ttf) format("truetype"); }
+    @font-face { font-family: Naskh; font-weight: 400; font-display: swap; src: url(/fonts/NotoNaskhArabic-Regular.ttf) format("truetype"); }
+    html { ${own(themes, theme)};${own(sizes, size)} }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: transparent; font: 400 14px/1.8 Vazirmatn, Tahoma, sans-serif; display: grid; place-items: start center; }
+    figure { width: 100%; max-width: var(--w); padding: var(--pad); background: var(--bg); color: var(--fg); border: var(--edge); border-radius: 8px; }
+    blockquote { font: 400 var(--verse)/2.1 Naskh, Vazirmatn, serif; white-space: pre-line; text-wrap: balance; }
+    figcaption { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; color: var(--soft); font-size: 13px; }
+    figcaption b { color: var(--accent); font-weight: 600; font-size: 14px; }
+    .english { margin-top: 10px; color: var(--soft); direction: ltr; text-align: left; }
+    footer { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; }
+    footer a { color: var(--soft); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--fg); font: inherit; font-size: 13px; cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   </style>
 </head>
 <body>
-  <div class="persian-quote-widget" id="persian-quote-widget">
-    <div class="quote-icon">❝</div>
-    <div class="quote-text">${formatVerse(esc(quote.text_persian))}</div>
-    ${showEnglish && quote.text_english ? `<div class="quote-english">"${quote.text_english}"</div>` : ""}
-    <div class="quote-poet">— ${esc(quote.poet)}</div>
-    ${showEnglish && quote.poet_english ? `<div class="quote-poet-english">— ${esc(quote.poet_english)}</div>` : ""}
-    <div class="quote-meta">
+  <figure class="persian-quote-widget" id="persian-quote-widget">
+    <blockquote class="quote-text">${formatVerse(esc(quote.text_persian))}</blockquote>
+    ${showEnglish && quote.text_english ? `<p class="english quote-english">${esc(quote.text_english)}</p>` : ""}
+    <figcaption class="quote-attribution">
+      <b class="quote-poet">${esc(quote.poet)}</b>
       ${showSource && quote.source ? `<span class="quote-badge">${esc(quote.source)}</span>` : ""}
-      ${showCategory && quote.category ? `<span class="quote-badge">${esc(quote.category)}</span>` : ""}
-    </div>
-    <div class="quote-attribution">
-      از <a href="${request.nextUrl.origin}" target="_blank">API اشعار فارسی</a>
-    </div>
-    ${!autoRefresh ? '<button class="refresh-btn" onclick="refreshQuote()">شعر جدید</button>' : ""}
-  </div>
-  
-  <script>
-    ${
-      autoRefresh
-        ? `
-    setInterval(function() {
-      location.reload();
-    }, ${refreshInterval});
-    `
-        : `
-    function refreshQuote() {
-      location.reload();
-    }
-    `
-    }
-  </script>
+      ${showCategory && quote.category && !quote.poet?.includes(quote.category) ? `<span class="quote-badge">${esc(quote.category)}</span>` : ""}
+    </figcaption>
+    <footer>
+      <a href="https://pq.adicon.ir" target="_blank" rel="noopener">API اشعار فارسی</a>
+      ${autoRefresh ? "" : '<button type="button" class="refresh-btn" onclick="location.reload()">شعر دیگر</button>'}
+    </footer>
+  </figure>
+  ${autoRefresh ? `<script>setTimeout(function () { location.reload() }, ${refreshInterval})</script>` : ""}
 </body>
 </html>`
 

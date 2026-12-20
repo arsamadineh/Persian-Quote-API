@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "API اشعار فارسی — Persian Quotes API",
+    name: "API اشعار فارسی",
     short_name: "اشعار فارسی",
     description:
       "دسترسی آزاد به گنجینه اشعار شاعران بزرگ فارسی و سخنان بزرگان، از طریق API عمومی RESTful همراه با موتور تیغ.",
@@ -30,9 +30,9 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     screenshots: [
       {
-        src: "/og-image.svg",
+        src: "/og-image.png",
         sizes: "1200x630",
-        type: "image/svg+xml",
+        type: "image/png",
         form_factor: "wide",
         label: "صفحه اصلی API اشعار فارسی",
       },

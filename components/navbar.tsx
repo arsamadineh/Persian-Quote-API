@@ -32,12 +32,12 @@ export function Navbar() {
   }, [isMenuOpen])
 
   const navLinks = [
-    { name: "معرفی", href: "/" },
-    { name: "ابزارهای دانشگاهی", href: "/#academic-tools" },
+    { name: "جستجو", href: "/search" },
+    { name: "شاعران", href: "/poets" },
+    { name: "ابزارهای پژوهش", href: "/#academic-tools" },
     { name: "گردونهٔ بحور", href: "/#metres" },
-    { name: "طرح درس", href: "/#syllabus" },
     { name: "مستندات", href: "/docs" },
-    { name: "نمونه کدها", href: "/examples" },
+    { name: "نمونه کد", href: "/examples" },
     { name: "ویجت", href: "/embed" },
     { name: "مشارکت", href: "/contribute" },
   ]
@@ -47,8 +47,8 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-50 transition-colors border-b ${
           scrolled
-            ? "bg-background/95 backdrop-blur-md border-border shadow-2xs"
-            : "bg-background/80 backdrop-blur-xs border-border/70"
+            ? "bg-background border-border"
+            : "bg-background border-transparent"
         }`}
       >
         <div className="container mx-auto px-4 py-2.5">
@@ -56,19 +56,19 @@ export function Navbar() {
             <div className="flex items-center gap-6">
               <Link
                 href="/"
-                className="text-base md:text-lg font-bold tracking-tight text-foreground hover:text-foreground/80 transition-colors"
+                className="font-kufi text-base font-bold text-foreground hover:text-foreground/80 transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 API اشعار فارسی
               </Link>
 
               {/* ناوبری دسکتاپ */}
-              <nav className="hidden md:flex items-center gap-1 text-xs md:text-sm font-medium">
+              <nav className="hidden xl:flex items-center text-sm font-medium">
                 {navLinks.map((link) => (
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="px-3 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors"
+                    className="px-2.5 py-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -77,17 +77,17 @@ export function Navbar() {
             </div>
 
             {/* بخش ابزارهای کناری دسکتاپ */}
-            <div className="hidden md:flex items-center gap-2">
+            <div className="hidden xl:flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent("command-bar:open"))}
-                className="flex items-center gap-2 px-2.5 py-1 rounded-md border border-border bg-muted/20 hover:bg-muted/50 text-muted-foreground hover:text-foreground text-xs transition-colors"
+                className="flex items-center gap-2 min-h-10 px-3 rounded-md border border-border bg-card hover:bg-secondary text-muted-foreground hover:text-foreground text-xs transition-colors"
                 aria-label="جستجوی سریع"
                 title="جستجوی سراسری (Ctrl+K)"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>جستجو...</span>
-                <kbd className="text-[10px] font-mono bg-background border border-border/80 rounded px-1 text-muted-foreground">
+                <kbd className="text-xs font-mono bg-background border border-border/80 rounded px-1 text-muted-foreground">
                   Ctrl K
                 </kbd>
               </button>
@@ -98,7 +98,7 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                  className="h-10 w-10 text-muted-foreground hover:text-foreground"
                   onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
                   aria-label="تغییر حالت تیره و روشن"
                   title="تغییر پوسته"
@@ -117,18 +117,18 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 aria-label="مخزن گیت‌هاب"
               >
-                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+                <Button variant="ghost" size="icon" className="h-10 w-10 text-muted-foreground hover:text-foreground">
                   <Github className="w-4 h-4" />
                 </Button>
               </a>
             </div>
 
             {/* کنترل‌های موبایل */}
-            <div className="md:hidden flex items-center gap-1">
+            <div className="xl:hidden flex items-center gap-1">
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                className="h-10 w-10 text-muted-foreground hover:text-foreground"
                 onClick={() => window.dispatchEvent(new CustomEvent("command-bar:open"))}
                 aria-label="جستجوی سریع"
               >
@@ -137,7 +137,7 @@ export function Navbar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                className="h-10 w-10 text-muted-foreground hover:text-foreground"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-label="منوی ناوبری"
               >
@@ -150,13 +150,13 @@ export function Navbar() {
 
       {/* منوی ساده و خوانای موبایل */}
       {isMenuOpen && (
-        <div className="fixed inset-0 top-[49px] z-40 bg-background/95 backdrop-blur-md md:hidden flex flex-col border-b border-border p-4">
-          <nav className="flex flex-col gap-1 text-sm">
+        <div className="fixed inset-0 top-[61px] z-40 bg-background xl:hidden flex flex-col border-b border-border p-4">
+          <nav className="flex flex-col gap-1 text-base">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="px-3 py-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/40 font-medium"
+                className="px-3 py-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/40 font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {link.name}

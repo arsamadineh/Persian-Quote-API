@@ -49,7 +49,7 @@ const SYLLABUS_WEEKS: SyllabusWeek[] = [
   },
   {
     week: "۰۷",
-    title: "آزمون میان‌ترم — طراحی خودکار سؤالات از دیوان‌ها",
+    title: "آزمون میان‌ترم، طراحی خودکار سؤالات از دیوان‌ها",
     tool: "آزمون‌ساز دانشگاهی LMS",
     output: "midterm-quiz.xml (Moodle)",
   },
@@ -103,7 +103,7 @@ export function AcademicSyllabus() {
     for (const row of SYLLABUS_WEEKS) {
       md += `| ${row.week} | ${row.title} | ${row.tool} | \`${row.output}\` |\n`
     }
-    md += `\n## نظام ارزیابی دانشگاهی\n- **آزمون میان‌ترم (هفته ۰۷)**: صدور خودکار سؤالات تستی و جای خالی در قالب Moodle XML — ۲۵٪\n- **پروژه مقابله نسخ (هفته ۰۹)**: آماده‌سازی نسخه بدل‌ها و خروجی استاندارد TEI-P5 XML — ۲۵٪\n- **پژوهش پایانی و سبک‌سنجی (هفته ۱۴)**: تحلیل سبک‌شناختی دیوان به همراه استناد پایدار BibTeX — ۵۰٪\n`
+    md += `\n## نظام ارزیابی دانشگاهی\n- **آزمون میان‌ترم (هفته ۰۷)**: صدور خودکار سؤالات تستی و جای خالی در قالب Moodle XML، ۲۵٪\n- **پروژه مقابله نسخ (هفته ۰۹)**: آماده‌سازی نسخه بدل‌ها و خروجی استاندارد TEI-P5 XML، ۲۵٪\n- **پژوهش پایانی و سبک‌سنجی (هفته ۱۴)**: تحلیل سبک‌شناختی دیوان به همراه استناد پایدار BibTeX، ۵۰٪\n`
 
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" })
     const url = URL.createObjectURL(blob)
@@ -119,33 +119,28 @@ export function AcademicSyllabus() {
   }
 
   return (
-    <section id="semester" className="py-14 md:py-20 px-4 border-b border-border">
-      <div className="container mx-auto max-w-5xl text-right" dir="rtl">
+    <section id="syllabus" className="px-4 py-16 md:py-24">
+      <div className="container mx-auto max-w-6xl text-right" dir="rtl">
         {/* Section Header */}
         <div className="max-w-2xl mb-8">
-          <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-amber-600 dark:text-amber-400 uppercase mb-2">
-            <span>۰۵</span>
-            <span className="w-8 h-px bg-amber-500/40"></span>
-            <span>طرح درس دانشگاهی</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3 font-naskh text-foreground">
+          <h2 className="mb-3 font-kufi text-2xl font-bold leading-relaxed text-foreground md:text-3xl md:leading-relaxed">
             یک طرح درس ۱۴ هفته‌ای، آمادهٔ اجرای کلاسی
           </h2>
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <p className="text-base text-muted-foreground">
             نگاشت هفته‌به‌هفتهٔ ابزارهای میزکار به سرفصل‌های دروس «عروض و قافیه»، «متن‌پژوهی و تصحیح نسخ» و «زبان‌شناسی رایانشی فارسی». هر هفته خروجی مشخصی دارد که دانشجو می‌تواند مستقیماً در سامانه آموزش مجازی بارگذاری کند.
           </p>
         </div>
 
         {/* Syllabus Table */}
-        <div className="rounded-xl border border-border bg-card overflow-hidden shadow-2xs">
+        <div className="border-y border-border">
           <div className="overflow-x-auto">
-            <table className="w-full text-right text-xs sm:text-sm border-collapse">
+            <table className="w-full min-w-[640px] text-right text-sm border-collapse">
               <thead>
-                <tr className="border-b border-border bg-muted/40 text-muted-foreground text-[11px] font-mono">
+                <tr className="border-b border-border text-muted-foreground text-xs">
                   <th className="p-3 text-center w-16">هفته</th>
-                  <th className="p-3 font-sans font-semibold text-foreground">سرفصل آموزشی و پژوهشی</th>
-                  <th className="p-3 font-sans font-semibold text-foreground">ابزار میزکار تعاملی</th>
-                  <th className="p-3 font-sans font-semibold text-foreground text-left" dir="ltr">
+                  <th className="p-3 font-semibold">سرفصل آموزشی و پژوهشی</th>
+                  <th className="p-3 font-semibold">ابزار میزکار تعاملی</th>
+                  <th className="p-3 font-semibold text-left" dir="ltr">
                     خروجی دوره (LMS / File)
                   </th>
                 </tr>
@@ -153,7 +148,7 @@ export function AcademicSyllabus() {
               <tbody className="divide-y divide-border/60">
                 {SYLLABUS_WEEKS.map((w) => (
                   <tr key={w.week} className="hover:bg-muted/15 transition-colors">
-                    <td className="p-3 text-center font-mono text-amber-600 dark:text-amber-400 font-bold text-xs">
+                    <td className="p-3 whitespace-nowrap text-center text-primary font-semibold text-xs">
                       هفته {w.week}
                     </td>
                     <td className="p-3 font-medium text-foreground">
@@ -162,7 +157,7 @@ export function AcademicSyllabus() {
                     <td className="p-3 text-muted-foreground text-xs font-sans">
                       {w.tool}
                     </td>
-                    <td className="p-3 font-mono text-[11px] text-teal-600 dark:text-teal-400 text-left" dir="ltr">
+                    <td className="p-3 font-mono text-xs text-teal-700 dark:text-teal-400 text-left" dir="ltr">
                       {w.output}
                     </td>
                   </tr>
@@ -175,7 +170,7 @@ export function AcademicSyllabus() {
         {/* CTAs */}
         <div className="flex flex-wrap items-center gap-3 mt-6">
           <a href="#workspace-section">
-            <Button size="sm" className="gap-2 text-xs h-9">
+            <Button size="sm" className="gap-2 text-sm h-11 px-4">
               <GraduationCap className="w-4 h-4" />
               <span>باز کردن ابزارهای کارگاه دانشگاهی</span>
             </Button>
@@ -184,13 +179,13 @@ export function AcademicSyllabus() {
             variant="outline"
             size="sm"
             onClick={handleDownloadMarkdown}
-            className="gap-2 text-xs h-9 bg-card"
+            className="gap-2 text-sm h-11 px-4 bg-card"
           >
             <Download className="w-4 h-4 text-primary" />
             <span>بارگیری فایل طرح درس (Markdown)</span>
           </Button>
           <a href="/docs">
-            <Button variant="ghost" size="sm" className="gap-1.5 text-xs h-9 text-muted-foreground hover:text-foreground">
+            <Button variant="ghost" size="sm" className="gap-1.5 text-sm h-11 px-4 text-muted-foreground hover:text-foreground">
               <BookOpen className="w-3.5 h-3.5" />
               <span>اتصال سامانهٔ دانشگاهی به API</span>
               <ArrowUpRight className="w-3 h-3" />

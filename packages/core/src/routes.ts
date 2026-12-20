@@ -5,13 +5,20 @@ import path from 'node:path';
 import {
   jsonBody,
   textBody,
-  emptyBody,
-  problemResponse,
-} from './server';
-import type { TighRequest, TighResponse } from './types';
+  problemResponse as tighProblem,
+  type TighRequest,
+  type TighResponse,
+} from 'tigh';
 import { pickExcerpt } from '@persian-quote/poem';
 import { cleanLine as cleanPersianLine } from '@persian-quote/persian';
 import type { Poem } from '@persian-quote/schema';
+
+/** نشانی نوع خطا در پاسخ‌های RFC 7807 همین API. */
+export const PROBLEM_TYPE = 'https://pq.adicon.ir/problems/generic';
+
+function problemResponse(status: number, title: string, detail?: string): TighResponse {
+  return tighProblem(status, title, detail, PROBLEM_TYPE);
+}
 
 const store = loadCanonicalStore();
 
@@ -139,7 +146,7 @@ function filterWorks(
 /* ------------------------------------------------------------------ */
 
 export function healthHandler(_req: TighRequest): TighResponse {
-  return jsonBody({ status: 'ok', service: 'pq-api', version: '۱.۰.۰' });
+  return jsonBody({ status: 'ok', service: 'pq-api', version: '1.0.0' });
 }
 
 export function metaHandler(_req: TighRequest): TighResponse {

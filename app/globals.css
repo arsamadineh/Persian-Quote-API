@@ -7,23 +7,24 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #fafaf9; /* stone-50 */
-  --foreground: #1c1917; /* stone-900 */
+  color-scheme: light;
+  --background: #fafaf9;
+  --foreground: #1c1917;
   --card: #ffffff;
   --card-foreground: #1c1917;
   --popover: #ffffff;
   --popover-foreground: #1c1917;
-  --primary: #d97706; /* amber-600 */
+  --primary: #d97706;
   --primary-foreground: #ffffff;
-  --secondary: #f5f5f4; /* stone-100 */
+  --secondary: #f5f5f4;
   --secondary-foreground: #1c1917;
   --muted: #f5f5f4;
-  --muted-foreground: #78716c; /* stone-500 */
+  --muted-foreground: #78716c;
   --accent: #d97706;
   --accent-foreground: #ffffff;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e7e5e4; /* stone-200 */
+  --border: #e7e5e4;
   --input: #e7e5e4;
   --ring: rgba(217, 119, 6, 0.4);
   --chart-1: #d97706;
@@ -31,7 +32,7 @@
   --chart-3: #16a34a;
   --chart-4: #ca8a04;
   --chart-5: #dc2626;
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #1c1917;
   --sidebar-primary: #d97706;
@@ -40,27 +41,35 @@
   --sidebar-accent-foreground: #1c1917;
   --sidebar-border: #e7e5e4;
   --sidebar-ring: rgba(217, 119, 6, 0.4);
-  --font-vazirmatn: "Vazirmatn";
+  --field: #1c1917;
+  --field-muted: #d6d3d1;
+
+  /* رنگ‌های کمّیت هجا؛ در هر دو پوسته یکسان */
+  --syl-short: #2dd4bf;
+  --syl-long: #f59e0b;
+  --syl-final: #fb7185;
+  --syl-ink: #1c1917;
 }
 
 .dark {
-  --background: #0c0a09; /* stone-950 */
-  --foreground: #f5f5f4; /* stone-100 */
-  --card: #1c1917; /* stone-900 */
+  color-scheme: dark;
+  --background: #0c0a09;
+  --foreground: #f5f5f4;
+  --card: #1c1917;
   --card-foreground: #f5f5f4;
   --popover: #1c1917;
   --popover-foreground: #f5f5f4;
-  --primary: #f59e0b; /* amber-500 */
+  --primary: #f59e0b;
   --primary-foreground: #0c0a09;
-  --secondary: #292524; /* stone-800 */
+  --secondary: #292524;
   --secondary-foreground: #f5f5f4;
   --muted: #292524;
-  --muted-foreground: #a8a29e; /* stone-400 */
+  --muted-foreground: #a8a29e;
   --accent: #f59e0b;
   --accent-foreground: #0c0a09;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #292524; /* stone-800 */
+  --border: #292524;
   --input: #292524;
   --ring: rgba(245, 158, 11, 0.4);
   --chart-1: #f59e0b;
@@ -76,14 +85,22 @@
   --sidebar-accent-foreground: #f5f5f4;
   --sidebar-border: #292524;
   --sidebar-ring: rgba(245, 158, 11, 0.4);
-  --font-vazirmatn: "Vazirmatn";
+  --field: #1c1917;
+  --field-muted: #d6d3d1;
 }
 
 @theme inline {
-  /* Updated font configuration to use Vazirmatn as primary font and Noto Naskh as literary serif */
   --font-sans: var(--font-vazirmatn), "Vazirmatn", "Tahoma", sans-serif;
   --font-serif: var(--font-naskh), var(--font-vazirmatn), serif;
-  --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+  --font-mono: "GeistMono", var(--font-vazirmatn), monospace;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.7;
+  --color-field: var(--field);
+  --color-field-muted: var(--field-muted);
+  --color-syl-short: var(--syl-short);
+  --color-syl-long: var(--syl-long);
+  --color-syl-final: var(--syl-final);
+  --color-syl-ink: var(--syl-ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -160,14 +177,14 @@
   .ltr code {
     direction: ltr;
     text-align: left;
-    font-family: var(--font-mono), "Courier New", monospace;
+    font-family: var(--font-mono);
   }
 
   /* API endpoint and URL styling */
   .api-endpoint {
     direction: ltr;
     text-align: left;
-    font-family: var(--font-mono), monospace;
+    font-family: var(--font-mono);
     background: var(--muted);
     padding: 0.25rem 0.5rem;
     border-radius: 0.25rem;
@@ -178,7 +195,7 @@
   .json-response {
     direction: ltr;
     text-align: left;
-    font-family: var(--font-mono), monospace;
+    font-family: var(--font-mono);
     white-space: pre-wrap;
     word-break: break-all;
   }
@@ -201,7 +218,6 @@
   .persian-text {
     font-family: var(--font-vazirmatn), "Vazirmatn", "Tahoma", sans-serif;
     line-height: 1.9;
-    letter-spacing: 0.01em;
     font-size-adjust: from-font;
   }
 
@@ -255,33 +271,8 @@
   /* Enhanced quote card styling with Persian calligraphy inspiration */
   .quote-card {
     border: 1px solid var(--border);
-    box-shadow: 0 8px 25px -5px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05);
-    position: relative;
+        position: relative;
     overflow: hidden;
-  }
-
-  .quote-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, var(--primary) 0%, transparent 70%);
-    opacity: 0.1;
-    border-radius: 0 0 0 100%;
-  }
-
-  .quote-card::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(315deg, var(--accent) 0%, transparent 70%);
-    opacity: 0.08;
-    border-radius: 0 100% 0 0;
   }
 
   /* Persian calligraphy-inspired decorative elements */
@@ -351,21 +342,6 @@
     font-size: 0.8rem;
   }
 
-  /* Enhanced hero section with Persian patterns */
-  .hero-pattern {
-    background-image: radial-gradient(circle at 25% 25%, var(--primary) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, var(--accent) 0%, transparent 50%);
-    background-size: 100px 100px;
-    background-position: 0 0, 50px 50px;
-    opacity: 0.03;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
-  }
-
   /* Improved button styling for Persian interface */
   .persian-button {
     font-family: "Vazirmatn", sans-serif;
@@ -375,8 +351,7 @@
   }
 
   .persian-button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.25);
+    filter: brightness(1.08);
   }
 
   /* Enhanced card hover effects */
@@ -386,8 +361,6 @@
   }
 
   .feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.15);
     border-color: var(--primary);
   }
 
@@ -408,12 +381,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--primary);
+    background: var(--input);
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
+    background: var(--muted-foreground);
   }
 
   /* Hide scrollbar for tab navigation */
@@ -427,7 +400,7 @@
 
   /* Enhanced focus styles for accessibility */
   .rtl *:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -458,8 +431,7 @@
   /* Enhanced responsive typography for Persian text */
   @media (max-width: 768px) {
     .persian-text {
-      line-height: 1.8;
-      font-size: 0.95rem;
+      line-height: 1.85;
     }
 
     .persian-quote {
@@ -470,8 +442,7 @@
 
   @media (max-width: 480px) {
     .persian-text {
-      line-height: 1.7;
-      font-size: 0.9rem;
+      line-height: 1.8;
     }
 
     .persian-quote {
@@ -503,7 +474,7 @@
 
   .code-content {
     padding: 1rem;
-    font-family: var(--font-mono), monospace;
+    font-family: var(--font-mono);
     font-size: 0.875rem;
     line-height: 1.5;
     direction: ltr;
@@ -537,7 +508,7 @@
   .api-docs .endpoint-url {
     direction: ltr;
     text-align: left;
-    font-family: var(--font-mono), monospace;
+    font-family: var(--font-mono);
     background: var(--muted);
     padding: 0.5rem;
     border-radius: var(--radius);
@@ -572,8 +543,8 @@
 }
 
 @keyframes engine-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-  50% { box-shadow: 0 0 20px 4px rgba(245, 158, 11, 0.15); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(from var(--primary) r g b / 0); }
+  50% { box-shadow: 0 0 20px 4px rgb(from var(--primary) r g b / 0.15); }
 }
 
 @keyframes engine-shimmer {
@@ -601,7 +572,7 @@
 .animate-engine-spin-slow { animation: engine-spin-slow 8s linear infinite; }
 
 .engine-shimmer {
-  background: linear-gradient(90deg, transparent 0%, rgba(245, 158, 11, 0.05) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgb(from var(--primary) r g b / 0.05) 50%, transparent 100%);
   background-size: 200% 100%;
   animation: engine-shimmer 3s ease-in-out infinite;
 }
@@ -656,7 +627,7 @@
 }
 
 .cmdbar-kbd {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono);
   letter-spacing: 0.02em;
   transition: border-color 0.2s, color 0.2s;
 }
@@ -692,7 +663,7 @@
 
 /* Highlight matched term in results */
 .cmdbar-root mark {
-  background: linear-gradient(180deg, transparent 60%, rgba(245, 158, 11, 0.18) 60%);
+  background: linear-gradient(180deg, transparent 60%, rgb(from var(--primary) r g b / 0.18) 60%);
   color: inherit;
   border-radius: 2px;
   padding: 0 1px;
@@ -708,6 +679,13 @@
 
 /* Reduced motion respect */
 @media (prefers-reduced-motion: reduce) {
+  [class*="animate-engine"],
+  .engine-shimmer,
+  .engine-stagger > * {
+    animation: none !important;
+    opacity: 1;
+  }
+
   .animate-cmdbar-rise,
   .animate-cmdbar-fade,
   .animate-cmdbar-item {
@@ -720,3 +698,13 @@
   width: 4px;
   height: 4px;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+section[id] { scroll-margin-top: 4rem; }
+
+/* زمینهٔ تیره: کانون و گزینش متن روی زمینهٔ پررنگ */
+.on-field *:focus-visible { outline-color: var(--syl-long); }
+.on-field ::selection { background: var(--syl-long); color: var(--syl-ink); }

@@ -4,9 +4,9 @@ const SITE_URL = "https://pq.adicon.ir"
 const PAGE_URL = `${SITE_URL}/changelog`
 
 export const metadata: Metadata = {
-  title: "تغییرات — تاریخچه نسخه‌ها",
+  title: "تاریخچه تغییرات",
   description:
-    "تاریخچه کامل نسخه‌های API اشعار فارسی: قابلیت‌های جدید، بهبودها، رفع خطاها، و حذف‌ها. هر تغییر در این صفحه در فایل lib/changelog.ts ثبت شده است.",
+    "تاریخچه کامل نسخه‌های API اشعار فارسی: قابلیت‌های جدید، بهبودها، رفع خطاها، و حذف‌ها.",
   keywords: ["changelog", "تاریخچه تغییرات", "release notes", "Persian API versions"],
   alternates: {
     canonical: "/changelog",

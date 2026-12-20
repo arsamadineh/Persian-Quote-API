@@ -3,7 +3,7 @@
 // فرمان‌پالت سراسری (⌘K / Ctrl+K). در ریشه برنامه mount می‌شود.
 // هر جزء دیگر (دکمه نوار بالا، ورودی جستجو در صفحه مستندات) می‌تواند با
 // dispatchEvent(new CustomEvent("command-bar:open")) آن را باز کند.
-// هیچ کتابخانه خارجی استفاده نشده — جستجو بر مبنای lib/docs-index است.
+// هیچ کتابخانه خارجی استفاده نشده، جستجو بر مبنای lib/docs-index است.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -17,11 +17,11 @@ import {
   ExternalLink,
   Hash,
   Hash as HashIcon,
-  Lightbulb,
   Search,
   Terminal,
   X,
 } from "lucide-react"
+import { fa } from "@/lib/persian"
 import { cn } from "@/lib/utils"
 import { searchDocs, DOC_CATEGORIES, type DocItem, type DocItemCategory } from "@/lib/docs-index"
 
@@ -29,7 +29,6 @@ const CATEGORY_ICON: Record<DocItemCategory, typeof Search> = {
   endpoint: Hash,
   engine: Cpu,
   guide: BookOpen,
-  concept: Lightbulb,
   snippet: Code,
   prompt: Terminal,
 }
@@ -77,7 +76,7 @@ export function CommandBar() {
     return () => document.removeEventListener("keydown", onKey, true)
   }, [platform, open])
 
-  // روی ایالات باز — قفل اسکرول بدن، فوکوس به ورودی، بازگرداندن فوکوس هنگام بسته شدن
+  // روی ایالات باز، قفل اسکرول بدن، فوکوس به ورودی، بازگرداندن فوکوس هنگام بسته شدن
   useEffect(() => {
     if (!open) return
     const prevOverflow = document.body.style.overflow
@@ -105,7 +104,7 @@ export function CommandBar() {
 
   // گروه‌بندی برای نمایش بهتر
   const grouped = useMemo(() => {
-    const order: DocItemCategory[] = ["endpoint", "guide", "engine", "concept", "snippet", "prompt"]
+    const order: DocItemCategory[] = ["endpoint", "guide", "engine", "snippet", "prompt"]
     const map = new Map<DocItemCategory, DocItem[]>()
     for (const it of results) {
       const list = map.get(it.category) || []
@@ -159,7 +158,7 @@ export function CommandBar() {
     async (item: DocItem) => {
       if (item.payload) {
         await copyPayload(item)
-        // برای snippet و prompt، پس از کپی، پالت بسته نمی‌شود — کاربر ممکن است بخواهد چند بار کپی کند
+        // برای snippet و prompt، پس از کپی، پالت بسته نمی‌شود، کاربر ممکن است بخواهد چند بار کپی کند
         return
       }
       setOpen(false)
@@ -210,11 +209,11 @@ export function CommandBar() {
         type="button"
         aria-label="بستن فرمان‌پالت"
         onClick={() => setOpen(false)}
-        className="absolute inset-0 bg-background/70 backdrop-blur-md cursor-default animate-cmdbar-fade"
+        className="absolute inset-0 bg-black/60 cursor-default animate-cmdbar-fade"
       />
 
       {/* پنل */}
-      <div className="cmdbar-panel relative w-full max-w-2xl bg-popover border border-border rounded-2xl shadow-2xl overflow-hidden animate-cmdbar-rise">
+      <div className="cmdbar-panel relative w-full max-w-2xl bg-popover border border-border rounded-lg shadow-xl overflow-hidden animate-cmdbar-rise">
         {/* ورودی */}
         <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-muted/30">
           <Search className="w-5 h-5 text-muted-foreground shrink-0" />
@@ -223,7 +222,7 @@ export function CommandBar() {
             type="text"
             dir="rtl"
             inputMode="search"
-            placeholder="جستجو در اندپوینت‌ها، راهنما، و موتور..."
+            placeholder="جستجو در مستندات و صفحه‌ها"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKey}
@@ -241,7 +240,7 @@ export function CommandBar() {
               <X className="w-4 h-4" />
             </button>
           )}
-          <span className="cmdbar-kbd text-[10px] font-mono text-muted-foreground bg-background border border-border rounded px-1.5 py-0.5 shrink-0">
+          <span className="cmdbar-kbd text-xs font-mono text-muted-foreground bg-background border border-border rounded px-1.5 py-0.5 shrink-0">
             {shortcutLabel}
           </span>
         </div>
@@ -256,18 +255,18 @@ export function CommandBar() {
           {flatIndex.length === 0 ? (
             <div className="px-4 py-12 text-center text-muted-foreground text-sm">
               نتیجه‌ای برای «{query}» یافت نشد.
-              <div className="mt-2 text-xs opacity-70">پیشنهاد: جستجوی «حافظ»، «engine»، یا «deploy»</div>
+              <div className="mt-2 text-xs opacity-70">مثلا حافظ، فال یا خطا را جستجو کنید.</div>
             </div>
           ) : (
             grouped.map((group, gi) => {
               const Icon = CATEGORY_ICON[group.category] || HashIcon
               return (
                 <div key={group.category} className="py-1">
-                  <div className="px-4 pt-3 pb-1.5 text-[10px] uppercase tracking-wider text-muted-foreground font-bold flex items-center gap-1.5">
+                  <div className="px-4 pt-3 pb-1.5 text-[13px] text-muted-foreground font-semibold flex items-center gap-1.5">
                     <Icon className="w-3 h-3" />
                     {DOC_CATEGORIES[group.category]?.label || group.category}
-                    <span className="mr-auto text-[10px] opacity-50 font-mono">
-                      {group.items.length}
+                    <span className="mr-auto text-xs ">
+                      {fa(group.items.length)}
                     </span>
                   </div>
                   {group.items.map((item) => {
@@ -303,7 +302,7 @@ export function CommandBar() {
         </div>
 
         {/* پاورقی */}
-        <div className="px-4 py-2.5 border-t border-border bg-muted/20 flex items-center justify-between text-[11px] text-muted-foreground">
+        <div className="px-4 py-2.5 border-t border-border bg-muted/20 flex items-center justify-between text-[13px] text-muted-foreground">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <CornerDownLeft className="w-3 h-3" />
@@ -314,12 +313,12 @@ export function CommandBar() {
               پیمایش
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded bg-background border border-border text-[10px]">Esc</kbd>
+              <kbd className="px-1 py-0.5 rounded bg-background border border-border text-xs">Esc</kbd>
               بستن
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="opacity-70">{flatIndex.length} نتیجه</span>
+            <span className="opacity-70">{fa(flatIndex.length)} نتیجه</span>
           </div>
         </div>
       </div>
@@ -373,7 +372,7 @@ function CmdItem({ item, index, selected, copied, query, onHover, onPick }: CmdI
             <Highlight text={item.title} query={query} />
           </span>
           {item.titleEn && (
-            <span className="text-[10px] text-muted-foreground/70 font-mono truncate" dir="ltr">
+            <span className="text-xs text-muted-foreground/70 font-mono truncate" dir="ltr">
               {item.titleEn}
             </span>
           )}

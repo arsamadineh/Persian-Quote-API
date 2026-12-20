@@ -74,7 +74,7 @@ export function PoemCitationBox({
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <label htmlFor="beyt-no" className="text-muted-foreground text-[11px]">بیت:</label>
+            <label htmlFor="beyt-no" className="text-muted-foreground text-xs">بیت:</label>
             <input
               id="beyt-no"
               type="number"

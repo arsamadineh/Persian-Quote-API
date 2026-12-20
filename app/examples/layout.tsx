@@ -4,9 +4,8 @@ const SITE_URL = "https://pq.adicon.ir"
 const PAGE_URL = `${SITE_URL}/examples`
 
 export const metadata: Metadata = {
-  title: "نمونه‌های کاربردی — کد واقعی برای API اشعار فارسی",
-  description:
-    "نمونه کد تعاملی برای API اشعار فارسی در cURL، JavaScript، Python، PHP، و Go. تست زنده اندپوینت‌ها، نمایش خروجی JSON، و چهار سناریوی واقعی برای استفاده در اپلیکیشن.",
+  title: "نمونه کد و آزمایش زنده",
+  description: "درخواست واقعی بفرستید، پاسخ JSON را ببینید و کد آماده React، Vue، JavaScript و Python را بردارید.",
   keywords: [
     "نمونه کد API فارسی",
     "Persian API code examples",
@@ -21,13 +20,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "نمونه کد برای API اشعار فارسی",
-    description: "نمونه تعاملی در چند زبان برنامه‌نویسی + تست زنده.",
+    description: "درخواست زنده و کد آماده در چهار زبان.",
     url: PAGE_URL,
     type: "website",
   },
   twitter: {
     title: "نمونه کد API اشعار فارسی",
-    description: "تست زنده در cURL، JavaScript، Python، PHP و Go.",
+    description: "درخواست زنده و کد آماده در چهار زبان.",
   },
 }
 
@@ -48,26 +47,6 @@ const jsonLd = {
         courseMode: "online",
         courseWorkload: "PT15M",
       },
-    },
-    {
-      "@type": "HowTo",
-      name: "نمایش شعر روز در سایت",
-      description: "هر روز یک شعر جدید به بازدیدکنندگان نشان دهید.",
-      totalTime: "PT5M",
-      step: [
-        {
-          "@type": "HowToStep",
-          position: 1,
-          name: "تنظیم seed بر اساس تاریخ",
-          text: "از تاریخ روز به عنوان seed برای انتخاب شعر استفاده کنید.",
-        },
-        {
-          "@type": "HowToStep",
-          position: 2,
-          name: "دریافت ۱۰۰ شعر",
-          text: "یک درخواست با limit=100 ارسال و در سمت کلاینت انتخاب کنید.",
-        },
-      ],
     },
     {
       "@type": "BreadcrumbList",

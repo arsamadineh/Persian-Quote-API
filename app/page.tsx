@@ -2,24 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import {
-  BookOpen,
-  Code2,
-  Copy,
-  Check,
-  Database,
-  ArrowUpRight,
-  GraduationCap,
-  Scale,
-  Search,
-  FileCheck,
-  Zap,
-  Type,
-  Play,
-  Feather,
-} from "lucide-react"
+import { ArrowLeft, Check, Copy, Play, Search } from "lucide-react"
 import Link from "next/link"
 import { AcademicWorkbench } from "@/components/academic-workbench"
 import { HeroAruzInstrument } from "@/components/hero-aruz-instrument"
@@ -147,7 +131,7 @@ function ApiPlayground() {
 
       {/* نوار آدرس، اجرای زنده و کپی */}
       <div className="flex flex-wrap items-center gap-2 bg-muted/30 p-2.5 rounded-lg border border-border">
-        <Badge variant="outline" className="font-mono text-[11px] px-2 py-0.5 bg-background font-semibold shrink-0">
+        <Badge variant="outline" className="font-mono text-xs px-2 py-0.5 bg-background font-semibold shrink-0">
           GET
         </Badge>
         <div className="flex-1 overflow-x-auto font-mono text-xs md:text-sm text-left py-0.5 select-all" dir="ltr">
@@ -191,13 +175,13 @@ function ApiPlayground() {
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-border/60 text-muted-foreground text-[11px]">
+                  <tr className="border-b border-border/60 text-muted-foreground text-xs">
                     <th className="p-2 text-right font-medium">پارامتر</th>
                     <th className="p-2 text-center font-medium">نوع</th>
                     <th className="p-2 text-right font-medium">توضیح</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/40 font-mono text-[11px]">
+                <tbody className="divide-y divide-border/40 font-mono text-xs">
                   {apiTabs[activeTab].params.map((p, idx) => (
                     <tr key={idx} className="hover:bg-muted/10">
                       <td className="p-2 font-semibold text-foreground text-left" dir="ltr">{p.name}</td>
@@ -213,7 +197,7 @@ function ApiPlayground() {
 
         {/* نمایش خروجی استاندارد JSON */}
         <div className="lg:col-span-7 border border-border rounded-lg overflow-hidden bg-stone-950 text-stone-100 flex flex-col">
-          <div className="px-3 py-1.5 border-b border-stone-800 bg-stone-900/90 flex items-center justify-between text-[11px] font-mono text-stone-400">
+          <div className="px-3 py-1.5 border-b border-stone-800 bg-stone-900/90 flex items-center justify-between text-xs font-mono text-stone-400">
             <span>application/json; charset=utf-8</span>
             <div className="flex items-center gap-2">
               {latencyMs !== null && (
@@ -274,288 +258,199 @@ export default function HomePage() {
   const [showcaseFont, setShowcaseFont] = useState<"naskh" | "nastaliq" | "kufi" | "vazirmatn">("naskh")
 
   const stats = [
-    { label: "مجموع ابیات و آثار مدون", value: "۶،۹۹۶+" },
-    { label: "شاعران کهن و معاصر", value: "۴۵" },
-    { label: "حفظ اصالت متن (R4)", value: "۱۰۰٪" },
-    { label: "تأخیر پاسخ درون‌حافظه‌ای", value: "زیر ۱ میلی‌ثانیه" },
+    { label: "اثر در مجموعه", value: "۶٬۹۹۶" },
+    { label: "شاعر کلاسیک و معاصر", value: "۴۴" },
+    { label: "غزل کامل حافظ", value: "۴۹۷" },
+    { label: "سخن کوتاه بزرگان", value: "۹٬۴۶۴" },
   ]
 
   const technicalSpecs = [
     {
       title: "عروض رایانشی و تقطیع هجایی",
       desc: "هجابندی خودکار اوزان شعر فارسی بر اساس بحور کلاسیک، قاعده وصل همزه و تشخیص هجاهای کشیده، بدون تغییر در رسم‌الخط اصیل دیوان‌ها.",
-      icon: Scale,
     },
     {
       title: "استناد علمی استاندارد (APA, BibTeX, CSL)",
       desc: "تولید خودکار کدهای استناد علمی با شناسه‌های یکتا و پایدار برای مقالات پژوهشی، پایان‌نامه‌ها و نرم‌افزارهای مدیریت مراجع.",
-      icon: FileCheck,
     },
     {
-      title: "هسته درون‌حافظه‌ای تیغ (Tigh Engine)",
-      desc: "مسیریاب درختی، حافظه پنهان چندسطحی و محدودکننده نرخ درخواست بدون وابستگی به پایگاه داده خارجی در مسیر بحرانی.",
-      icon: Zap,
+      title: "موتور متن‌باز تیغ",
+      desc: "مسیریابی، کش پاسخ، سقف درخواست و مدیریت خطا را موتور تیغ در حافظه و بدون پایگاه داده خارجی انجام می‌دهد.",
     },
     {
       title: "آزمون‌ساز دانشگاهی و مقابله نسخ (TEI XML)",
       desc: "طراحی خودکار سؤالات جای خالی ردیف و تشخیص بحر با صدور به Moodle XML و GIFT، همراه با ابزار مقابله نسخ خطی.",
-      icon: GraduationCap,
     },
   ]
 
-  const showcaseFontClass =
-    showcaseFont === "naskh"
-      ? "font-naskh"
-      : showcaseFont === "nastaliq"
-      ? "font-nastaliq"
-      : showcaseFont === "kufi"
-      ? "font-kufi"
-      : "font-vazirmatn"
+  const showcaseFontClass = {
+    naskh: "font-naskh",
+    nastaliq: "font-nastaliq",
+    kufi: "font-kufi",
+    vazirmatn: "font-vazirmatn",
+  }[showcaseFont]
+
+  const sectionTitle =
+    "mb-3 font-kufi text-2xl font-bold leading-relaxed text-foreground md:text-3xl md:leading-relaxed"
 
   return (
-    <div className="min-h-screen bg-background text-foreground" dir="rtl">
+    <div className="bg-background text-foreground" dir="rtl">
       <ScrollEnhancements />
 
-      {/* سربرگ معرفی (Hero Section) */}
-      <section className="border-b border-border py-12 md:py-16 px-4">
-        <div className="container mx-auto max-w-5xl text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-muted/30 text-xs text-muted-foreground mb-5">
-            <Feather className="w-3.5 h-3.5 text-primary" />
-            <span>پیکره متنی استاندارد شعر کلاسیک و معاصر فارسی — مجهز به موتور عروض و نسخه‌پژوهی</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 leading-tight font-naskh">
-            رابط برنامه‌نویسی و میزکار پژوهشی ادبیات فارسی
-          </h1>
-
-          <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-8">
-            بستر آزاد، رایگان و ساختاریافته برای بازیابی، تقطیع عروضی، مقابله نسخ و پردازش شعر کهن و معاصر فارسی.
-            طراحی‌شده برای اساتید و دانشجویان ادبیات، پژوهشگران زبان‌شناسی رایانشی و توسعه‌دهندگان وب.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-            <a href="#workspace-section" onClick={() => setWorkspaceMode("academic")}>
-              <Button size="default" className="text-sm px-5 py-2 h-10 gap-2">
-                <GraduationCap className="w-4 h-4" />
-                کارگاه دانشگاهی و عروض
-              </Button>
-            </a>
-            <a href="#metres">
-              <Button variant="outline" size="default" className="text-sm px-4 py-2 h-10 gap-2 bg-background">
-                <Scale className="w-4 h-4" />
-                گردونهٔ ۱۲ بحر
-              </Button>
-            </a>
-            <a href="#syllabus">
-              <Button variant="outline" size="default" className="text-sm px-4 py-2 h-10 gap-2 bg-background">
-                <BookOpen className="w-4 h-4" />
-                طرح درس دانشگاهی
-              </Button>
-            </a>
-            <Link href="/p/hafez.ghazaliat.296">
-              <Button variant="outline" size="default" className="text-sm px-4 py-2 h-10 gap-2 bg-background">
-                خوانش دیوانی (غزل ۲۹۶)
-              </Button>
-            </Link>
-            <Link href="/search">
-              <Button variant="outline" size="default" className="text-sm px-4 py-2 h-10 gap-2 bg-background">
-                <Search className="w-4 h-4" />
-                جستجوی اشعار
-              </Button>
-            </Link>
-            <Link href="/docs">
-              <Button variant="outline" size="default" className="text-sm px-4 py-2 h-10 gap-2 bg-background">
-                <Code2 className="w-4 h-4" />
-                مستندات API
-              </Button>
-            </Link>
-          </div>
-
-          {/* ابزار تقطیع هجایی زنده در هیرو (Hero Scansion Instrument) */}
-          <div className="my-8 text-right">
-            <HeroAruzInstrument />
-          </div>
-
-          {/* آمار داده‌ها و اعتبار علمی */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-10 pt-8 border-t border-border/60">
-            {stats.map((s, i) => (
-              <div key={i} className="text-center p-3.5 rounded-lg bg-muted/20 border border-border/50">
-                <div className="text-lg md:text-xl font-bold text-foreground mb-1">{s.value}</div>
-                <div className="text-xs text-muted-foreground">{s.label}</div>
+      <section className="on-field bg-field px-4 pb-12 pt-10 text-white md:pb-16 md:pt-14">
+        <div className="container mx-auto max-w-6xl">
+          <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h1 className="font-kufi text-[1.75rem] font-bold leading-[1.7] sm:text-4xl sm:leading-[1.6] lg:col-span-6 lg:text-[2.75rem] lg:leading-[1.55]">
+              رابط برنامه‌نویسی و میزکار پژوهشی ادبیات فارسی
+            </h1>
+            <div className="lg:col-span-6">
+              <p className="mb-5 max-w-[60ch] text-base text-field-muted">
+                بستر آزاد، رایگان و ساختاریافته برای بازیابی، تقطیع عروضی، مقابله نسخ و پردازش شعر کهن و معاصر فارسی.
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button asChild className="h-11 bg-syl-long px-5 text-syl-ink hover:bg-white hover:shadow-none">
+                  <a href="#workspace-section" onClick={() => setWorkspaceMode("academic")}>
+                    کارگاه دانشگاهی و عروض
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="ghost"
+                  className="h-11 border border-white/50 px-5 text-white hover:bg-white/10 hover:text-white"
+                >
+                  <Link href="/docs">مستندات API</Link>
+                </Button>
+                <Button asChild variant="ghost" className="h-11 px-3 text-white hover:bg-white/10 hover:text-white">
+                  <Link href="/search">
+                    <Search />
+                    جستجوی اشعار
+                  </Link>
+                </Button>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* چرخ تعاملی ۱۲ بحر کلاسیک شعر فارسی */}
-      <section id="metres" className="py-12 md:py-16 px-4 border-b border-border bg-muted/15">
-        <div className="container mx-auto max-w-5xl">
-          <div className="max-w-2xl mb-8">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-semibold mb-2">
-              <Scale className="w-3.5 h-3.5" />
-              <span>موسیقی شعر کلاسیک فارسی</span>
             </div>
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-2 font-naskh">
-              گردونهٔ تعاملی ۱۲ بحر کلاسیک عروض فارسی
-            </h2>
-            <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-              هر بحر عروضی را با قطاع‌های هندسی دایره، ضرب‌آهنگ هجاهای کوتاه (U) و بلند (–)، پایه‌های تفاعیل و نمونه‌های دیوانی کاوش کنید.
-            </p>
           </div>
 
-          <MetreWheel />
+          <HeroAruzInstrument />
         </div>
       </section>
 
-      {/* بخش میزکار تعاملی (Interactive Workspace Section) */}
-      <section id="workspace-section" className="py-12 md:py-16 px-4 border-b border-border bg-muted/10">
-        <div id="academic-tools" className="container mx-auto max-w-5xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-            <div>
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-semibold mb-2">
-                <GraduationCap className="w-3.5 h-3.5" />
-                <span>میزکار ۸ زبانه پژوهش ادبی</span>
-              </div>
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-2 font-naskh">
-                کارگاه دانشگاهی عروض، نسخه‌پژوهی و پردازش متنی
-              </h2>
-              <p className="text-xs md:text-sm text-muted-foreground">
+      <section aria-label="آمار پیکره" className="border-b border-border px-4 py-6">
+        <dl className="container mx-auto flex max-w-6xl flex-col gap-x-10 gap-y-2 sm:flex-row sm:flex-wrap sm:justify-between">
+          {stats.map((s) => (
+            <div key={s.label} className="flex items-baseline justify-between gap-2 sm:justify-start">
+              <dt className="text-sm text-muted-foreground">{s.label}</dt>
+              <dd className="font-semibold">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <MetreWheel />
+
+      <section id="workspace-section" className="bg-secondary/50 px-4 py-16 md:py-24">
+        <div id="academic-tools" className="container mx-auto max-w-6xl scroll-mt-20">
+          <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <h2 className={sectionTitle}>کارگاه دانشگاهی عروض، نسخه‌پژوهی و پردازش متنی</h2>
+              <p className="text-base text-muted-foreground">
                 تقطیع عروضی، مقابله نسخ خطی، استناد علمی، تحلیل آماری سبک‌سنجی و کنسول زنده توسعه‌دهندگان در مرورگر.
               </p>
             </div>
-
-            {/* سوییچر بین مسیر دانشگاه و مسیر مهندسی */}
-            <div className="flex items-center gap-1.5 p-1 rounded-lg bg-background border border-border text-xs shrink-0">
-              <button
-                type="button"
-                onClick={() => setWorkspaceMode("academic")}
-                className={`px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 ${
-                  workspaceMode === "academic"
-                    ? "bg-primary text-primary-foreground shadow-2xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <GraduationCap className="w-3.5 h-3.5" />
-                <span>دانشگاه و پژوهش (۸ ابزار)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setWorkspaceMode("api")}
-                className={`px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 ${
-                  workspaceMode === "api"
-                    ? "bg-primary text-primary-foreground shadow-2xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Code2 className="w-3.5 h-3.5" />
-                <span>کنسول برنامه‌نویسان</span>
-              </button>
+            <div className="flex shrink-0 gap-1 self-start rounded-lg border border-border bg-card p-1 text-sm lg:self-auto">
+              {(
+                [
+                  ["academic", "دانشگاه و پژوهش"],
+                  ["api", "کنسول برنامه‌نویسان"],
+                ] as const
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={workspaceMode === mode}
+                  onClick={() => setWorkspaceMode(mode)}
+                  className={`min-h-10 rounded-md px-4 font-medium transition-colors ${
+                    workspaceMode === mode
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* محتوای فعال میزکار */}
           {workspaceMode === "academic" ? (
             <AcademicWorkbench />
           ) : (
-            <div className="border border-border rounded-xl bg-card p-4 sm:p-6 shadow-xs">
+            <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
               <ApiPlayground />
             </div>
           )}
         </div>
       </section>
 
-      {/* طرح درس ۱۴ هفته‌ای دانشگاهی (14-Week Academic Syllabus) */}
-      <section id="syllabus" className="py-12 md:py-16 px-4 border-b border-border bg-background">
-        <div className="container mx-auto max-w-5xl">
-          <AcademicSyllabus />
-        </div>
-      </section>
+      <AcademicSyllabus />
 
-      {/* تالار خوانش دیوانی و آزمایشگاه قلم‌های فارسی */}
-      <section className="py-12 md:py-16 px-4 border-b border-border">
-        <div className="container mx-auto max-w-5xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-            <div>
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-2 font-naskh">
-                تالار خوانش دیوانی و تایپوگرافی اصیل فارسی
-              </h2>
-              <p className="text-xs md:text-sm text-muted-foreground">
-                صفحات اختصاصی هر اثر (`/p/[id]`) با چیدمان دو ستونه دیوانی، تقطیع عروضی تک‌تک ابیات و چهار قلم اصیل فارسی.
+      <section className="border-t border-border px-4 py-16 md:py-24">
+        <div className="container mx-auto max-w-6xl">
+          <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <h2 className={sectionTitle}>تالار خوانش دیوانی و تایپوگرافی اصیل فارسی</h2>
+              <p className="text-base text-muted-foreground">
+                صفحه اختصاصی هر اثر با چیدمان دو ستونه دیوانی، تقطیع عروضی تک‌تک ابیات و چهار قلم اصیل فارسی.
               </p>
             </div>
-
-            <div className="flex items-center gap-1.5 text-xs">
-              <span className="text-muted-foreground flex items-center gap-1 ml-1">
-                <Type className="w-3.5 h-3.5 text-primary" />
-                <span>پیش‌نمایش قلم:</span>
-              </span>
-              <div className="inline-flex rounded-lg border border-border bg-card p-0.5">
-                {[
-                  { id: "naskh", label: "نسخ ادبی" },
-                  { id: "nastaliq", label: "نستعلیق" },
-                  { id: "kufi", label: "کوفی" },
-                  { id: "vazirmatn", label: "وزیرمتن" },
-                ].map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setShowcaseFont(f.id as any)}
-                    className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
-                      showcaseFont === f.id
-                        ? "bg-primary text-primary-foreground font-semibold"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
+            <div
+              role="group"
+              aria-label="پیش‌نمایش قلم"
+              className="flex shrink-0 gap-1 self-start rounded-lg border border-border bg-card p-1 text-sm lg:self-auto"
+            >
+              {(
+                [
+                  ["naskh", "نسخ ادبی"],
+                  ["nastaliq", "نستعلیق"],
+                  ["kufi", "کوفی"],
+                  ["vazirmatn", "وزیرمتن"],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={showcaseFont === id}
+                  onClick={() => setShowcaseFont(id)}
+                  className={`min-h-10 whitespace-nowrap rounded-md px-2.5 transition-colors sm:px-3 ${
+                    showcaseFont === id
+                      ? "bg-primary font-semibold text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="divide-y divide-border border-y border-border">
             {FEATURED_WORKS.map((work) => (
               <Link
                 key={work.id}
                 href={`/p/${work.id}`}
-                className="group rounded-xl border border-border bg-card/80 hover:border-primary/40 hover:bg-card p-5 transition-all flex flex-col justify-between gap-4 shadow-2xs"
+                className="group block px-2 py-7 transition-colors hover:bg-secondary/60 sm:px-4"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge variant="outline" className="text-[11px] border-primary/30 text-primary bg-primary/5">
-                      {work.poet}
-                    </Badge>
-                    <span className="text-[11px] font-mono text-muted-foreground" dir="ltr">
-                      /p/{work.id}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors font-naskh">
-                    {work.title}
-                  </h3>
-
-                  <div className={`p-3.5 rounded-lg bg-muted/25 border border-border/60 space-y-2 ${showcaseFontClass}`}>
-                    <p
-                      className="text-sm sm:text-base text-foreground text-right"
-                      style={{ lineHeight: showcaseFont === "nastaliq" ? 2.6 : 2.0 }}
-                    >
-                      {work.firstBeyt[0]}
-                    </p>
-                    <p
-                      className="text-sm sm:text-base text-foreground/90 text-left"
-                      style={{ lineHeight: showcaseFont === "nastaliq" ? 2.6 : 2.0 }}
-                    >
-                      {work.firstBeyt[1]}
-                    </p>
-                  </div>
+                <div
+                  className={`grid gap-x-12 text-xl text-foreground md:grid-cols-2 lg:text-2xl ${showcaseFontClass}`}
+                  style={{ lineHeight: showcaseFont === "nastaliq" ? 2.6 : 2.1 }}
+                >
+                  <p>{work.firstBeyt[0]}</p>
+                  <p className="text-left">{work.firstBeyt[1]}</p>
                 </div>
-
-                <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                  <h3 className="font-semibold text-foreground">{work.title}</h3>
                   <span>{work.meter}</span>
-                  <span className="inline-flex items-center gap-1 text-primary font-medium group-hover:translate-x-[-2px] transition-transform">
-                    <span>ورود به صفحه شعر</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span className="mr-auto inline-flex items-center gap-1 font-medium text-primary group-hover:underline">
+                    ورود به صفحه شعر
+                    <ArrowLeft className="h-4 w-4" />
                   </span>
                 </div>
               </Link>
@@ -564,90 +459,50 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* مشخصات فنی و استانداردهای داده */}
-      <section className="py-12 md:py-16 px-4">
-        <div className="container mx-auto max-w-5xl">
-          <div className="max-w-2xl mb-8">
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-2 font-naskh">
-              ویژگی‌های علمی و استانداردهای داده
-            </h2>
-            <p className="text-xs md:text-sm text-muted-foreground">
+      <section className="px-4 pb-16 md:pb-24">
+        <div className="container mx-auto grid max-w-6xl gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className={sectionTitle}>ویژگی‌های علمی و استانداردهای داده</h2>
+            <p className="text-base text-muted-foreground">
               معیارهای طراحی‌شده برای زبان‌شناسی رایانشی، پردازش زبان طبیعی و دوره‌های تحصیلی دانشگاهی.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {technicalSpecs.map((item, idx) => {
-              const Icon = item.icon
-              return (
-                <Card key={idx} className="border border-border bg-card/60 shadow-none">
-                  <CardContent className="p-5">
-                    <div className="flex items-center gap-2.5 mb-2.5">
-                      <div className="p-1.5 rounded-md bg-primary/10 text-primary">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-sm font-semibold text-foreground">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
+          <dl className="space-y-8 lg:col-span-8">
+            {technicalSpecs.map((item) => (
+              <div key={item.title}>
+                <dt className="mb-1 text-lg font-semibold">{item.title}</dt>
+                <dd className="max-w-[70ch] text-base text-muted-foreground">{item.desc}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* پرسش‌های متداول اساتید و پژوهشگران (Academic FAQ) */}
-      <section id="faq" className="py-12 md:py-16 px-4 border-t border-border bg-muted/15">
-        <div className="container mx-auto max-w-4xl">
-          <AcademicFaq />
-        </div>
-      </section>
+      <AcademicFaq />
 
-      {/* نمایه نمونه شعر کلاسه */}
-      <section className="py-12 px-4 border-t border-border bg-muted/20">
-        <div className="container mx-auto max-w-3xl text-center">
-          <div className="p-8 rounded-xl border border-border bg-card shadow-2xs">
-            <p className="text-xl md:text-2xl font-medium leading-loose text-foreground mb-4 font-naskh">
-              «به نام خداوند جان و خرد
-              <br />
-              کزین برتر اندیشه برنگذرد»
-            </p>
-            <div className="text-xs text-muted-foreground flex items-center justify-center gap-2">
-              <span>ابوالقاسم فردوسی</span>
-              <span>—</span>
-              <span>دیباچه شاهنامه (بحر متقارب مثمن محذوف)</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* بخش پیوندهای پژوهشی و دسترسی مستقیم */}
-      <section className="py-10 px-4 border-t border-border">
-        <div className="container mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-foreground" />
-            <span>پایگاه داده مستقل درون‌حافظه‌ای بدون وابستگی خارجی به سرورهای ثالث</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link href="/embed" className="hover:text-foreground transition-colors inline-flex items-center gap-1">
-              ویجت وب
-              <ArrowUpRight className="w-3 h-3" />
+      <section className="on-field bg-field px-4 py-16 text-center text-white md:py-20">
+        <blockquote className="font-nastaliq text-3xl leading-[2.4] md:text-5xl md:leading-[2.3]">
+          <p>به نام خداوند جان و خرد</p>
+          <p>کزین برتر اندیشه برنگذرد</p>
+        </blockquote>
+        <p className="mt-6 text-sm text-field-muted">
+          ابوالقاسم فردوسی، دیباچه شاهنامه (بحر متقارب مثمن محذوف)
+        </p>
+        <nav aria-label="پیوندهای بیشتر" className="mt-8 flex flex-wrap justify-center gap-x-2 text-sm">
+          {[
+            ["/embed", "ویجت وب"],
+            ["/contribute", "افزودن مدخل"],
+            ["/changelog", "تاریخچه تغییرات"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="inline-flex min-h-11 items-center px-3 underline decoration-white/40 underline-offset-8 hover:decoration-syl-long"
+            >
+              {label}
             </Link>
-            <Link href="/contribute" className="hover:text-foreground transition-colors inline-flex items-center gap-1">
-              افزودن مدخل
-              <ArrowUpRight className="w-3 h-3" />
-            </Link>
-            <Link href="/changelog" className="hover:text-foreground transition-colors inline-flex items-center gap-1">
-              تاریخچه تغییرات
-              <ArrowUpRight className="w-3 h-3" />
-            </Link>
-          </div>
-        </div>
+          ))}
+        </nav>
       </section>
     </div>
   )

@@ -2,10 +2,13 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
 import localFont from "next/font/local"
+import { GeistMono } from "geist/font/mono"
 import "./globals.css"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { UpdateModal } from "@/components/update-modal"
+import { LATEST_VERSION } from "@/lib/changelog"
+import { ENGINE_VERSION } from "@/lib/engine/version"
 import { ThemeProvider } from "@/components/theme-provider"
 import { CommandBar } from "@/components/command-bar"
 
@@ -70,7 +73,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_NAME_EN}: رایگان، متن‌باز، بدون نیاز به کلید`,
+    default: `${SITE_NAME}، رایگان و متن‌باز`,
     template: `%s | ${SITE_NAME}`,
   },
   applicationName: SITE_NAME,
@@ -156,7 +159,7 @@ export const metadata: Metadata = {
     },
   },
   description:
-    "API رایگان و متن‌باز برای دسترسی به گنجینه‌ای از اشعار شاعران بزرگ فارسی شامل مولانا، حافظ، سعدی، فردوسی، نیما یوشیج، و سهراب سپهری، به همراه سخنان بزرگان جهان. تعداد مجموعه‌ها در API آمار به‌صورت زنده اعلام می‌شود. دارای موتور اختصاصی «تیغ» با مسیریاب Trie، کش LRU، محدودساز نرخ، و مدار شکن خودترمیم. بدون نیاز به ثبت‌نام، بدون کلید API، بدون محدودیت پرداخت.",
+    "API رایگان و متن‌باز برای دسترسی به گنجینه‌ای از اشعار شاعران بزرگ فارسی شامل مولانا، حافظ، سعدی، فردوسی، نیما یوشیج، و سهراب سپهری، به همراه سخنان بزرگان جهان. تعداد مجموعه‌ها در API آمار به‌صورت زنده اعلام می‌شود. درخواست‌ها را موتور متن‌باز تیغ پردازش می‌کند. بدون نیاز به ثبت‌نام، بدون کلید API، بدون محدودیت پرداخت.",
   abstract:
     "Persian Quotes API: a free, open-source RESTful service for accessing a curated collection of Persian classical and modern poetry. Includes the Tigh engine, a high-performance TypeScript runtime for routing, caching, and rate-limiting. No signup, no API key, MIT-licensed.",
   robots: {
@@ -178,45 +181,32 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${SITE_NAME_EN}`,
+    title: SITE_NAME,
     description:
       "دسترسی آزاد به گنجینه اشعار شاعران بزرگ فارسی: مولانا، حافظ، سعدی، فردوسی، نیما، سهراب. همراه با موتور تیغ برای عملکرد بالا. بدون ثبت‌نام، بدون کلید، رایگان، متن‌باز.",
     countryName: "Iran",
     determiner: "the",
     emails: ["contact@arsamadineh.ir"],
-    phoneNumbers: [],
-    faxNumbers: [],
     images: [
       {
-        url: "/og-image.svg",
-        secureUrl: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "API اشعار فارسی - Persian Quotes API - گنجینه‌ای از اشعار شاعران بزرگ فارسی",
-        type: "image/svg+xml",
-      },
-      {
-        url: "/banner.svg",
-        secureUrl: "/banner.svg",
-        width: 1200,
-        height: 320,
-        alt: "نوار عنوان API اشعار فارسی",
-        type: "image/svg+xml",
+        type: "image/png",
       },
     ],
-    videos: [],
-    audio: [],
   },
   twitter: {
     card: "summary_large_image",
     site: TWITTER_HANDLE,
     creator: TWITTER_HANDLE,
     creatorId: "dev_arsam",
-    title: `${SITE_NAME} — ${SITE_NAME_EN}`,
+    title: SITE_NAME,
     description:
       "دسترسی آزاد به گنجینه اشعار فارسی و سخنان بزرگان، از طریق API عمومی. همراه با موتور تیغ. رایگان، متن‌باز، بدون نیاز به ثبت‌نام.",
     images: {
-      url: "/twitter-card.svg",
+      url: "/og-image.png",
       alt: "API اشعار فارسی - توییت کارت",
     },
   },
@@ -229,11 +219,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-    shortcut: ["/favicon.ico"],
-    apple: [{ url: "/apple-icon.svg", type: "image/svg+xml", sizes: "180x180" }],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
     other: [
       {
         rel: "mask-icon",
@@ -244,38 +231,13 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   other: {
-    // ── تأیید هویت موتورهای جستجو ─────────────────
-    "google-site-verification": "verification_token_placeholder",
-    "msvalidate.01": "bing_verification_token_placeholder",
-    "yandex-verification": "yandex_verification_token_placeholder",
-
     // ── متادیتای عمومی ─────────────────────────────
     "application-name": SITE_NAME,
     "apple-mobile-web-app-title": SITE_NAME,
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "mobile-web-app-capable": "yes",
-    "theme-color": "#f59e0b",
-    "color-scheme": "light dark",
     "format-detection": "telephone=no",
-    "HandheldFriendly": "True",
-    "MobileOptimized": "320",
-    "imagemode": "force",
-    "layoutmode": "fitscreen",
-    "screen-orientation": "portrait primary",
-    "X-FRAME-OPTIONS": "SAMEORIGIN",
-
-    // ── تأیید توزیع‌کنندگان و AI ─────────────────
-    "ai-content-declaration": "human-authored, AI-discoverable",
-    "content-language": "fa-IR, en-US",
-    "rating": "general",
-    "distribution": "global",
-    "revisit-after": "3 days",
-    "expires": "never",
-    "pragma": "no-cache",
-    "cache-control": "public, max-age=3600",
-    "og:locale:alternate": "en_US",
-
     // ── Dublin Core متادیتا (برای AI Crawlers) ────
     "DC.title": SITE_NAME,
     "DC.creator": "آرسام آدینه",
@@ -293,6 +255,10 @@ export const metadata: Metadata = {
     "DC.coverage": "World",
   },
 }
+
+// نسخه در changelog با رقم فارسی ثبت می‌شود.
+const toLatin = (value: string) =>
+  value.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
 
 // ── ساختار داده JSON-LD برای موتورهای جستجو ───────────
 const jsonLd = {
@@ -349,9 +315,8 @@ const jsonLd = {
       applicationSubCategory: "REST API",
       operatingSystem: "Any",
       browserRequirements: "Requires modern browser with JavaScript",
-      softwareVersion: "3.1.2",
+      softwareVersion: toLatin(LATEST_VERSION.version),
       softwareRequirements: "Internet connection",
-      fileSize: "وابسته به build",
       downloadUrl: "https://github.com/arsamadineh/Persian-Quote-API",
       softwareHelp: {
         "@type": "CreativeWork",
@@ -365,22 +330,15 @@ const jsonLd = {
         url: SITE_URL,
         seller: { "@id": `${SITE_URL}#organization` },
       },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: undefined,
-        ratingCount: undefined,
-        bestRating: "5",
-        worstRating: "1",
-      },
       featureList: [
         "بدون نیاز به احراز هویت",
         "بدون نیاز به کلید API",
         "CORS باز برای استفاده در مرورگر",
         "پشتیبانی کامل از UTF-8 و متن فارسی",
         "پاسخ‌های JSON با ساختار یکپارچه",
-        "موتور داخلی با مسیریاب Trie",
-        "کش LRU با TTL",
-        "محدودساز نرخ با سه الگوریتم",
+        "مسیریاب درختی فشرده",
+        "کش پاسخ S3-FIFO",
+        "محدودساز نرخ GCRA",
         "مدار شکن خودترمیم‌شونده",
         "متریک زنده و بنچمارک عملکرد",
         "ویجت HTML قابل تعبیه",
@@ -398,10 +356,10 @@ const jsonLd = {
       name: "Tigh Engine",
       alternateName: "موتور تیغ",
       description:
-        "موتور API نوشته‌شده در TypeScript خالص با مسیریاب Trie، کش LRU با TTL، محدودساز نرخ، مدار شکن و متریک.",
+        "موتور API نوشته‌شده با TypeScript با مسیریاب درختی فشرده، کش S3-FIFO، محدودساز نرخ GCRA، مدار شکن و متریک.",
       url: `${SITE_URL}/sakhtar`,
-      downloadUrl: "https://github.com/arsamadineh/Persian-Quote-API",
-      codeRepository: "https://github.com/arsamadineh/Persian-Quote-API",
+      downloadUrl: "https://github.com/arsamadineh/tigh/releases",
+      codeRepository: "https://github.com/arsamadineh/tigh",
       programmingLanguage: {
         "@type": "ComputerLanguage",
         name: "TypeScript",
@@ -411,10 +369,10 @@ const jsonLd = {
       license: "https://opensource.org/licenses/MIT",
       creator: { "@id": `${SITE_URL}#organization` },
       dateCreated: "2026-07-04",
-      dateModified: "2026-07-04",
-      version: "0.0.1-beta",
+      dateModified: "2026-12-20",
+      version: ENGINE_VERSION,
       keywords:
-        "Trie router, LRU cache, rate limiter, circuit breaker, metrics, middleware, zero dependencies, TypeScript",
+        "radix router, S3-FIFO cache, GCRA rate limiter, circuit breaker, metrics, middleware, zero dependencies, TypeScript",
       isAccessibleForFree: true,
     },
     {
@@ -450,7 +408,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="fa" dir="rtl" className="rtl" suppressHydrationWarning>
+    <html lang="fa" dir="rtl" className={`rtl ${vazirmatn.variable} ${naskh.variable} ${nastaliq.variable} ${kufi.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         {/* JSON-LD structured data برای موتورهای جستجو و AI */}
         <script
@@ -475,7 +433,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${vazirmatn.variable} ${naskh.variable} ${nastaliq.variable} ${kufi.variable} font-vazirmatn persian-text antialiased`}>
+      <body className="font-vazirmatn persian-text antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="flex min-h-screen flex-col">
             <Navbar />

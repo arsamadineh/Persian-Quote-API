@@ -57,10 +57,12 @@
         "sonner": "^1.7.4",
         "tailwind-merge": "^2.5.5",
         "tailwindcss-animate": "^1.0.7",
+        "tigh": "https://github.com/arsamadineh/tigh/releases/download/v2.0.0/tigh-2.0.0.tgz",
         "vaul": "^0.9.9",
         "zod": "3.25.67",
       },
       "devDependencies": {
+        "@persian-quote/arud": "workspace:*",
         "@persian-quote/core": "workspace:*",
         "@persian-quote/mcp": "workspace:*",
         "@persian-quote/persian": "workspace:*",
@@ -68,6 +70,7 @@
         "@persian-quote/schema": "workspace:*",
         "@persian-quote/sdk-ts": "workspace:*",
         "@persian-quote/search": "workspace:*",
+        "@persian-quote/tools": "workspace:*",
         "@persian-quote/widget": "workspace:*",
         "@tailwindcss/postcss": "^4.1.9",
         "@types/bun": "^1.4.0",
@@ -119,6 +122,10 @@
     },
     "packages/core": {
       "name": "@persian-quote/core",
+      "version": "1.1.0",
+      "dependencies": {
+        "tigh": "https://github.com/arsamadineh/tigh/releases/download/v2.0.0/tigh-2.0.0.tgz",
+      },
       "devDependencies": {
         "@persian-quote/persian": "workspace:*",
         "@persian-quote/poem": "workspace:*",
@@ -921,6 +928,8 @@
     "tapable": ["tapable@2.2.3", "", {}, "sha512-ZL6DDuAlRlLGghwcfmSn9sK3Hr6ArtyudlSAiCqQ6IfE+b+HHbydbYDIG15IfS5do+7XQQBdBiubF/cV2dnDzg=="],
 
     "tar": ["tar@7.4.3", "", { "dependencies": { "@isaacs/fs-minipass": "4.0.1", "chownr": "3.0.0", "minipass": "7.1.2", "minizlib": "3.0.2", "mkdirp": "3.0.1", "yallist": "5.0.0" } }, "sha512-5S7Va8hKfV7W5U6g3aYxXmlPoZVAwUMy9AOKyF2fVuZa2UD3qZjg578OrLRt8PcNN1PleVaL/5/yYATNL0ICUw=="],
+
+    "tigh": ["tigh@https://github.com/arsamadineh/tigh/releases/download/v2.0.0/tigh-2.0.0.tgz", {}, "sha512-sP31Jfr5B9DBPoDWm83tw1yuuctcA9rbf5SgY2z3q+SfpqvEYP3/qVRGjEZvYECyGHBq4oiy4EChLTXNj/H7Pg=="],
 
     "tiny-invariant": ["tiny-invariant@1.3.3", "", {}, "sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg=="],
 

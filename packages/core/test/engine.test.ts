@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'bun:test';
-import { TighEngine } from '../src/server';
+import { TighEngine, jsonBody } from 'tigh';
 import { createAppEngine } from '../src/app';
 
 // Permissive engine for functional tests (no throttling under burst).
@@ -156,6 +156,13 @@ describe('packages/core: Tigh v1 engine', () => {
     expect(second.headers.get('x-cache')).toBe('HIT');
   });
 
+  test('cached list keeps its pagination Link header', async () => {
+    await req('/v1/works?limit=3');
+    const second = await req('/v1/works?limit=3');
+    expect(second.headers.get('x-cache')).toBe('HIT');
+    expect(second.headers.get('link')).toContain('rel="next"');
+  });
+
   test('legacy /api/quotes backward compatible', async () => {
     const res = await req('/api/quotes?limit=1');
     expect(res.status).toBe(200);
@@ -174,6 +181,7 @@ describe('packages/core: Tigh v1 engine', () => {
 
   test('rate limit headers present (single request, default engine)', async () => {
     const defaultEngine = new TighEngine();
+    defaultEngine.get('/v1/health', () => jsonBody({ status: 'ok' }));
     const res = await defaultEngine.fetch(new Request('http://localhost/v1/health'));
     expect(res.headers.get('x-ratelimit-limit')).toBeTruthy();
     expect(res.headers.get('ratelimit-policy')).toBeTruthy();

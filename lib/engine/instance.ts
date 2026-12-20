@@ -1,11 +1,8 @@
-import { Tigh } from './engine';
+import { randomUUID } from 'node:crypto';
+import { TighEngine } from 'tigh';
 import { registerRoutes } from './routes';
 
-export const engine = new Tigh({
-  enableMetrics: true,
-  enableCache: true,
-  enableRateLimit: true,
-  enableCircuitBreaker: true,
+export const engine = new TighEngine({
   cache: {
     maxSize: 5000,
     defaultTTL: 30000,
@@ -14,7 +11,7 @@ export const engine = new Tigh({
   rateLimit: {
     windowMs: 60000,
     maxRequests: 120,
-    strategy: 'token-bucket',
+    strategy: 'gcra',
   },
   circuitBreaker: {
     failureThreshold: 5,
@@ -30,8 +27,22 @@ export const engine = new Tigh({
   },
 });
 
+// هر پاسخ شناسهٔ یکتا و زمان پردازش خودش را دارد، چه از کش بیاید چه نه.
+engine.use(async (req, next) => {
+  const started = performance.now();
+  const response = await next();
+  return {
+    ...response,
+    headers: {
+      ...response.headers,
+      'x-request-id': req.headers['x-request-id'] || randomUUID(),
+      'x-response-time': `${(performance.now() - started).toFixed(2)}ms`,
+    },
+  };
+});
+
 // ثبت یک‌باره تمام اندپوینت‌ها روی موتور (هنگام بارگذاری ماژول)
-registerRoutes();
+registerRoutes(engine);
 
 export { createNextHandler } from './adapter-next';
 export default engine;

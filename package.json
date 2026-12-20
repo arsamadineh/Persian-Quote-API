@@ -1,5 +1,5 @@
 {
-  "name": "my-v0-project",
+  "name": "persian-quote-api",
   "version": "0.1.0",
   "private": true,
   "workspaces": [
@@ -78,6 +78,7 @@
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
+    "tigh": "https://github.com/arsamadineh/tigh/releases/download/v2.0.0/tigh-2.0.0.tgz",
     "vaul": "^0.9.9",
     "zod": "3.25.67"
   },

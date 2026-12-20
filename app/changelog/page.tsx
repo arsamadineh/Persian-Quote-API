@@ -1,106 +1,102 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import {
-  CHANGELOG,
-  CHANGE_TYPES,
-  type ChangeType,
-  type ChangelogEntry,
-  type ChangelogVersion,
-} from "@/lib/changelog"
-import Link from "next/link"
+import { PageHeader } from "@/components/page-header"
+import { CHANGELOG, CHANGE_TYPES, type ChangeType, type ChangelogVersion } from "@/lib/changelog"
+import { fa, latinDigits } from "@/lib/persian"
 
-export const metadata = {
-  title: "تغییرات - API اشعار فارسی",
-  description: "فهرست کامل تغییرات، بهبودها و رفع خطاهای API اشعار فارسی.",
+const anchor = (v: ChangelogVersion) => `v${latinDigits(v.version)}`
+
+function groupByType(version: ChangelogVersion) {
+  return (Object.keys(CHANGE_TYPES) as ChangeType[])
+    .sort((a, b) => CHANGE_TYPES[a].order - CHANGE_TYPES[b].order)
+    .map((type) => ({ type, items: version.changes.filter((c) => c.type === type) }))
+    .filter((g) => g.items.length > 0)
 }
 
-function groupByType(entries: ChangelogEntry[]): Array<{ type: ChangeType; items: ChangelogEntry[] }> {
-  const groups = new Map<ChangeType, ChangelogEntry[]>()
-  for (const entry of entries) {
-    if (!groups.has(entry.type)) groups.set(entry.type, [])
-    groups.get(entry.type)!.push(entry)
-  }
-  return Array.from(groups.entries())
-    .sort(([a], [b]) => CHANGE_TYPES[a].order - CHANGE_TYPES[b].order)
-    .map(([type, items]) => ({ type, items }))
-}
-
-function VersionSection({ version }: { version: ChangelogVersion }) {
-  const groups = groupByType(version.changes)
+function Changes({ version }: { version: ChangelogVersion }) {
   return (
-    <section className="border-r-2 border-border pr-6 pb-8 last:border-r-0">
-      <header className="mb-5">
-        <div className="flex flex-wrap items-baseline gap-3 mb-1">
-          <h2 className="text-2xl font-bold text-foreground">نسخه {version.version}</h2>
-          <Badge variant="outline" className="font-mono">
-            {version.isoDate}
-          </Badge>
+    <div className="space-y-5">
+      {groupByType(version).map((group) => (
+        <div key={group.type} className="grid gap-x-6 gap-y-1 sm:grid-cols-[6rem_minmax(0,1fr)]">
+          <h3 className="text-sm font-semibold text-primary sm:pt-0.5">{CHANGE_TYPES[group.type].label}</h3>
+          <ul className="space-y-2 text-base">
+            {group.items.map((item, i) => (
+              <li key={i}>{item.description}</li>
+            ))}
+          </ul>
         </div>
-        <p className="text-sm text-muted-foreground">{version.date}</p>
-      </header>
-
-      <div className="space-y-5">
-        {groups.map((group) => (
-          <div key={group.type}>
-            <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-              {CHANGE_TYPES[group.type].label}
-            </h3>
-            <ul className="space-y-2 pr-4">
-              {group.items.map((item, idx) => (
-                <li key={idx} className="text-base text-foreground/90 leading-relaxed flex items-start gap-2">
-                  <span className="text-muted-foreground mt-2 w-1 h-1 rounded-full bg-muted-foreground/60 shrink-0" />
-                  <span>{item.description}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+      ))}
+    </div>
   )
 }
 
+// نسخه‌های هر سال کنار هم می‌آیند؛ نسخه‌های تازه باز و بقیه بسته‌اند.
+const OPEN_COUNT = 3
+const years = [...new Set(CHANGELOG.map((v) => v.date.split(" ").at(-1)!))]
+
 export default function ChangelogPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8 md:py-12 max-w-3xl">
-        <header className="mb-10 pb-6 border-b border-border">
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">تغییرات</h1>
-          <p className="text-base text-muted-foreground leading-relaxed">
-            فهرست کامل نسخه‌ها، قابلیت‌های جدید، بهبودها، و رفع خطاهای پروژه. هر تغییر در این
-            فهرست در فایل مرجع <code className="px-1.5 py-0.5 bg-muted rounded text-sm" dir="ltr">lib/changelog.ts</code> ثبت شده است.
-          </p>
-          <p className="text-sm text-muted-foreground mt-3">
-            برای اطلاع از انتشار نسخه جدید، همین صفحه را به‌صورت دوره‌ای مرور کنید یا ریپازیتوری
-            گیت‌هاب را زیر نظر داشته باشید.
-            {" "}
-            <Link href="/" className="text-foreground hover:underline">
-              بازگشت به خانه
-            </Link>
-          </p>
-        </header>
+    <div className="bg-background">
+      <PageHeader
+        title="تاریخچه تغییرات"
+        lead={`${fa(CHANGELOG.length)} نسخه از آغاز پروژه تا امروز. برای دیدن جزئیات هر نسخه روی آن بزنید.`}
+        metre="--U- --U- --U- --U-"
+      >
+        <nav aria-label="سال‌ها" className="flex flex-wrap gap-2">
+          {years.map((y) => (
+            <a
+              key={y}
+              href={`#y${latinDigits(y)}`}
+              className="inline-flex h-10 items-center rounded-md border border-white/40 px-4 text-sm hover:bg-white/10"
+            >
+              سال {y}
+            </a>
+          ))}
+        </nav>
+      </PageHeader>
 
-        <Card>
-          <CardContent className="pt-6 space-y-2">
-            {CHANGELOG.map((version) => (
-              <VersionSection key={version.version} version={version} />
-            ))}
-          </CardContent>
-        </Card>
+      <div className="container mx-auto max-w-6xl px-4 py-10 md:py-14">
+        {years.map((y) => (
+          <section key={y} id={`y${latinDigits(y)}`} className="mb-12 scroll-mt-20 lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
+            <h2 className="mb-3 text-2xl font-bold lg:sticky lg:top-24 lg:self-start">{y}</h2>
+            <div className="divide-y divide-border border-y border-border">
+              {CHANGELOG.filter((v) => v.date.endsWith(y)).map((version) => (
+                <details
+                  key={version.version}
+                  id={anchor(version)}
+                  open={CHANGELOG.indexOf(version) < OPEN_COUNT}
+                  className="group scroll-mt-20"
+                >
+                  <summary className="flex min-h-12 cursor-pointer flex-wrap items-baseline gap-x-4 gap-y-0.5 py-3 hover:text-primary">
+                    <span className="min-w-16 text-lg font-bold">{version.version}</span>
+                    <span className="text-sm text-muted-foreground">{version.date}</span>
+                    <span className="line-clamp-1 min-w-0 basis-full text-sm text-muted-foreground group-open:hidden md:flex-1 md:basis-0">
+                      {version.changes[0]?.description}
+                    </span>
+                    <span className="mr-auto text-sm text-muted-foreground group-open:block max-md:hidden">
+                      {fa(version.changes.length)} تغییر
+                    </span>
+                  </summary>
+                  <div className="pb-8 pt-2">
+                    <Changes version={version} />
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
 
-        {/* Support Section */}
-        <section className="mt-12 pt-8 border-t border-border">
-          <h2 className="text-2xl font-bold text-foreground mb-3">حمایت از توسعه</h2>
-          <p className="text-base text-muted-foreground leading-relaxed mb-6">
-            این پروژه به‌طور کامل توسط <span className="font-semibold text-foreground">آرسام آدینه</span> ساخته و تامین مالی شده و به‌صورت رایگان در دسترس عموم قرار گرفته است.
-            اگر این پروژه برایتان مفید بود، با خرید یک قهوه می‌توانید از ادامه توسعه و نگهداری آن حمایت کنید.
+        <section className="max-w-2xl lg:mr-[12.5rem]">
+          <h2 className="font-kufi text-xl font-bold leading-relaxed">حمایت از پروژه</h2>
+          <p className="mt-2 text-muted-foreground">
+            هزینه ساخت و نگهداری این پروژه را آرسام آدینه می‌پردازد. اگر برایتان مفید بوده، می‌توانید او را به یک قهوه
+            مهمان کنید.
           </p>
-          <a href="https://www.coffeebede.com/arsamadineh">
-            <img
-              className="img-fluid"
-              src="https://coffeebede.ir/DashboardTemplateV2/app-assets/images/banner/default-yellow.svg"
-              alt="خرید قهوه برای توسعه‌دهنده"
-            />
+          <a
+            href="https://www.coffeebede.com/arsamadineh"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:bg-primary/90"
+          >
+            خرید قهوه
           </a>
         </section>
       </div>

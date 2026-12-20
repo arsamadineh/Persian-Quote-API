@@ -289,7 +289,7 @@ export async function handleJsonRpc(raw: string): Promise<string> {
       result = {
         protocolVersion: '2024-11-05',
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: 'persian-quote-mcp', version: '۱.۰.۰' },
+        serverInfo: { name: 'persian-quote-mcp', version: '1.0.0' },
       };
     } else if (method === 'initialized') {
       result = {};

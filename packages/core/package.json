@@ -1,12 +1,11 @@
 {
   "name": "@persian-quote/core",
-  "version": "۱.۰.۰",
+  "version": "1.1.0",
   "private": true,
   "main": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
     "./storage": "./src/storage.ts",
-    "./server": "./src/server.ts",
     "./routes": "./src/routes.ts",
     "./app": "./src/app.ts",
     "./search-index": "./src/search-index.ts"
@@ -15,7 +14,9 @@
   "scripts": {
     "test": "bun test"
   },
-  "dependencies": {},
+  "dependencies": {
+    "tigh": "https://github.com/arsamadineh/tigh/releases/download/v2.0.0/tigh-2.0.0.tgz"
+  },
   "devDependencies": {
     "@persian-quote/schema": "workspace:*",
     "@persian-quote/persian": "workspace:*",

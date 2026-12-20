@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCategories, getPoets, getStats } from "@/lib/data/store";
 import { engine } from "@/lib/engine/instance";
+import { ENGINE_NAME, ENGINE_VERSION } from "@/lib/engine/version";
 
 export const dynamic = "force-dynamic";
 
@@ -19,8 +20,8 @@ export async function GET() {
   return NextResponse.json(
     {
       success: true,
-      engine: "تیغ",
-      version: "0.0.1-beta",
+      engine: ENGINE_NAME,
+      version: ENGINE_VERSION,
       data: {
         totals: {
           quotes: datasetStats.total,
@@ -35,8 +36,8 @@ export async function GET() {
           uptime: metrics.uptime,
           startedAt: metrics.startedAt,
           instanceId: metrics.instanceId,
-          collectionScope: metrics.collectionScope,
-          sampleSize: metrics.sampleSize,
+          collectionScope: "process-instance",
+          sampleSize: metrics.latency.sampleSize,
           requests: {
             total: metrics.requests.total,
             byMethod: metrics.requests.byMethod,
@@ -85,7 +86,7 @@ export async function GET() {
       headers: {
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "no-store",
-        "X-Engine": "tigh/0.0.1-beta",
+        "X-Engine": `tigh/${ENGINE_VERSION}`,
       },
     },
   );

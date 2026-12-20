@@ -191,7 +191,7 @@ const CITATION_WORKS: Array<{
 // ── پیش‌فرض‌های تصحیح انتقادی و مقابله نسخ ───────────
 const COLLATION_PRESETS = [
   {
-    title: "فردوسی — دیباچه شاهنامه (ستایش خرد)",
+    title: "فردوسی، دیباچه شاهنامه (ستایش خرد)",
     witnesses: [
       { siglum: "خ (خالقی مطلق)", text: "به نام خداوند جان و خرد کزین برتر اندیشه برنگذرد" },
       { siglum: "ف (نسخه فلورانس)", text: "به نام خداوند جان و خرد کزین برتر اندیشه کی بگذرد" },
@@ -199,7 +199,7 @@ const COLLATION_PRESETS = [
     ],
   },
   {
-    title: "حافظ — غزل ۲۹۶ (مشهور خوبانم چو شمع)",
+    title: "حافظ، غزل ۲۹۶ (مشهور خوبانم چو شمع)",
     witnesses: [
       { siglum: "ق (قزوینی-غنی)", text: "در وفای عشق تو مشهور خوبانم چو شمع شب نشین کوی سربازان و رندانم چو شمع" },
       { siglum: "خ (خانلری)", text: "در وفای عشق تو مشهور خوبانم چو شمع شب نشین کوی سرمستان و رندانم چو شمع" },
@@ -207,7 +207,7 @@ const COLLATION_PRESETS = [
     ],
   },
   {
-    title: "حافظ — غزل ۲ (اگر آن ترک شیرازی)",
+    title: "حافظ، غزل ۲ (اگر آن ترک شیرازی)",
     witnesses: [
       { siglum: "ق (قزوینی-غنی)", text: "اگر آن ترک شیرازی به دست آرد دل ما را به خال هندویش بخشم سمرقند و بخارا را" },
       { siglum: "ن (نیساری)", text: "اگر آن ترک شیرازی به دست آرد دل ما را به خال هندویش بخشم سمرقند و بخارا را" },
@@ -667,26 +667,11 @@ export function AcademicWorkbench() {
   }
 
   return (
-    <div id="academic-tools" className="border border-border rounded-xl bg-card overflow-hidden shadow-xs" dir="rtl">
+    <div className="border border-border rounded-lg bg-card overflow-hidden" dir="rtl">
       {/* سربرگ زبانه ابزارهای دانشگاهی */}
-      <div className="bg-muted/40 border-b border-border px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <GraduationCap className="w-5 h-5 text-primary" />
-            <h3 className="text-base sm:text-lg font-bold text-foreground font-naskh">
-              کارگاه پژوهش و ادبیات دانشگاهی
-            </h3>
-            <Badge variant="outline" className="text-[11px] border-primary/40 text-primary bg-primary/5">
-              محیط پیشرفته پردازش شعر
-            </Badge>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            ابزارهای علمی عروض رایانشی، مقابله نسخ خطی، نمایه همنشینی، سبک‌سنجی آماری، استناد علمی و کنسول زنده.
-          </p>
-        </div>
-
+      <div className="border-b border-border bg-secondary/60 p-2">
         {/* دکمه‌های ناوبری ۸ ابزار دانشگاهی */}
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-background border border-border rounded-lg text-xs overflow-x-auto">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none text-sm lg:flex-wrap">
           {[
             { id: "arud", label: "عروض و قافیه", icon: Scale },
             { id: "collate", label: "مقابله نسخ و TEI", icon: GitCompare },
@@ -704,7 +689,7 @@ export function AcademicWorkbench() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap ${
+                className={`min-h-10 px-3 rounded-md font-medium transition-colors flex shrink-0 items-center gap-1.5 whitespace-nowrap ${
                   isActive
                     ? "bg-primary text-primary-foreground font-semibold shadow-2xs"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
@@ -725,7 +710,7 @@ export function AcademicWorkbench() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-foreground">کالبدشکافی عروضی و تقطیع هجایی بیت</span>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   قاعده وصل همزه، تشخیص هجاهای کشیده، انطباق با ۱۲ بحر کلاسیک و ارزیابی هماهنگی وزن دو مصراع.
                 </p>
               </div>
@@ -786,7 +771,7 @@ export function AcademicWorkbench() {
               <div className="p-4 rounded-lg border border-border bg-muted/20 space-y-3">
                 <div className="flex items-center justify-between text-xs font-bold text-foreground pb-2 border-b border-border/60">
                   <span>تقطیع مصراع اول (صدر):</span>
-                  <span className="font-mono text-[11px] text-primary">
+                  <span className="font-mono text-xs text-primary">
                     {toPersianDigits(scanH1.syllables.length)} هجا · وزن: {scanH1.meter || "نامشخص"}
                   </span>
                 </div>
@@ -796,14 +781,14 @@ export function AcademicWorkbench() {
                       key={i}
                       className={`flex flex-col items-center justify-center min-w-[32px] px-2 py-1 rounded border text-xs ${
                         syl.weight === "S"
-                          ? "border-teal-500/40 bg-teal-500/10 text-teal-700 dark:text-teal-300"
+                          ? "border-transparent bg-syl-short text-syl-ink"
                           : i === scanH1.syllables.length - 1
-                          ? "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300"
-                          : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                          ? "border-transparent bg-syl-final text-syl-ink"
+                          : "border-transparent bg-syl-long text-syl-ink"
                       }`}
                     >
                       <span className="font-naskh font-medium">{syl.text}</span>
-                      <span className="font-mono text-[10px] mt-0.5">
+                      <span className="font-mono text-xs mt-0.5">
                         {syl.weight === "S" ? "U کوتاه" : i === scanH1.syllables.length - 1 ? "∪ پایانی" : "– بلند"}
                       </span>
                     </div>
@@ -815,7 +800,7 @@ export function AcademicWorkbench() {
                 <div className="p-4 rounded-lg border border-border bg-muted/20 space-y-3">
                   <div className="flex items-center justify-between text-xs font-bold text-foreground pb-2 border-b border-border/60">
                     <span>تقطیع مصراع دوم (عجز):</span>
-                    <span className="font-mono text-[11px] text-primary">
+                    <span className="font-mono text-xs text-primary">
                       {toPersianDigits(scanH2.syllables.length)} هجا · وزن: {scanH2.meter || "نامشخص"}
                     </span>
                   </div>
@@ -825,14 +810,14 @@ export function AcademicWorkbench() {
                         key={i}
                         className={`flex flex-col items-center justify-center min-w-[32px] px-2 py-1 rounded border text-xs ${
                           syl.weight === "S"
-                            ? "border-teal-500/40 bg-teal-500/10 text-teal-700 dark:text-teal-300"
+                            ? "border-transparent bg-syl-short text-syl-ink"
                             : i === scanH2.syllables.length - 1
-                            ? "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300"
-                            : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                            ? "border-transparent bg-syl-final text-syl-ink"
+                            : "border-transparent bg-syl-long text-syl-ink"
                         }`}
                       >
                         <span className="font-naskh font-medium">{syl.text}</span>
-                        <span className="font-mono text-[10px] mt-0.5">
+                        <span className="font-mono text-xs mt-0.5">
                           {syl.weight === "S" ? "U کوتاه" : i === scanH2.syllables.length - 1 ? "∪ پایانی" : "– بلند"}
                         </span>
                       </div>
@@ -845,27 +830,27 @@ export function AcademicWorkbench() {
               {rhymeRadif && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-lg border border-border bg-muted/10 text-xs">
                   <div className="p-2.5 rounded-md bg-background border border-border">
-                    <span className="text-muted-foreground block text-[11px]">ردیف بیت:</span>
+                    <span className="text-muted-foreground block text-xs">ردیف بیت:</span>
                     <span className="font-bold text-foreground font-naskh text-sm">
                       {rhymeRadif.radif ? `«${rhymeRadif.radif}»` : "فاقد ردیف"}
                     </span>
                   </div>
                   <div className="p-2.5 rounded-md bg-background border border-border">
-                    <span className="text-muted-foreground block text-[11px]">قافیه مصراع اول:</span>
+                    <span className="text-muted-foreground block text-xs">قافیه مصراع اول:</span>
                     <span className="font-bold text-primary font-naskh text-sm">
-                      {rhymeRadif.qafiyeh1 ? `«${rhymeRadif.qafiyeh1}»` : "—"}
+                      {rhymeRadif.qafiyeh1 ? `«${rhymeRadif.qafiyeh1}»` : "ندارد"}
                     </span>
                   </div>
                   <div className="p-2.5 rounded-md bg-background border border-border">
-                    <span className="text-muted-foreground block text-[11px]">قافیه مصراع دوم:</span>
+                    <span className="text-muted-foreground block text-xs">قافیه مصراع دوم:</span>
                     <span className="font-bold text-primary font-naskh text-sm">
-                      {rhymeRadif.qafiyeh2 ? `«${rhymeRadif.qafiyeh2}»` : "—"}
+                      {rhymeRadif.qafiyeh2 ? `«${rhymeRadif.qafiyeh2}»` : "ندارد"}
                     </span>
                   </div>
                   <div className="p-2.5 rounded-md bg-background border border-border">
-                    <span className="text-muted-foreground block text-[11px]">حروف اصلی رَوی:</span>
+                    <span className="text-muted-foreground block text-xs">حروف اصلی رَوی:</span>
                     <span className="font-bold text-emerald-600 dark:text-emerald-400 font-naskh text-sm">
-                      {rhymeRadif.rawi ? `«${rhymeRadif.rawi}»` : "—"}
+                      {rhymeRadif.rawi ? `«${rhymeRadif.rawi}»` : "ندارد"}
                     </span>
                   </div>
                 </div>
@@ -880,7 +865,7 @@ export function AcademicWorkbench() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-foreground">مقابله نسخ خطی با الگوریتم Needleman-Wunsch و صدور TEI-XML</span>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   ویرایش مستقیم نسخه‌ها، تفاوتیابی کلمه به کلمه و ساخت دستگاه انتقادی استاندارد.
                 </p>
               </div>
@@ -909,7 +894,7 @@ export function AcademicWorkbench() {
                   <div className="flex items-center justify-between text-xs font-semibold text-foreground">
                     <span>شاهد {toPersianDigits(idx + 1)}: {w.siglum}</span>
                     {idx === 0 && (
-                      <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+                      <Badge variant="secondary" className="text-xs px-1.5 py-0">
                         نسخه مبنا (شاهد اساس)
                       </Badge>
                     )}
@@ -931,7 +916,7 @@ export function AcademicWorkbench() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {witnessDiffs.map((wd, i) => (
                   <div key={i} className="p-3 rounded-lg border border-border bg-muted/15 space-y-1.5 text-xs font-naskh">
-                    <div className="text-[11px] text-muted-foreground font-sans font-medium">
+                    <div className="text-xs text-muted-foreground font-sans font-medium">
                       شاهد {wd.siglum}:
                     </div>
                     <div className="leading-relaxed">
@@ -987,7 +972,7 @@ export function AcademicWorkbench() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-foreground">نمایه واژگانی در بافت (KWIC Concordancer)</span>
-                <p className="text-[11px] text-muted-foreground">بررسی کاربرد واژه در متون با تفکیک بافت متنی راست، کلمه هدف، و بافت چپ.</p>
+                <p className="text-xs text-muted-foreground">بررسی کاربرد واژه در متون با تفکیک بافت متنی راست، کلمه هدف، و بافت چپ.</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -1053,7 +1038,7 @@ export function AcademicWorkbench() {
                       key={s.id}
                       type="button"
                       onClick={() => setKwicSort(s.id as any)}
-                      className={`px-2 py-0.5 rounded text-[11px] transition-colors ${
+                      className={`px-2 py-0.5 rounded text-xs transition-colors ${
                         kwicSort === s.id
                           ? "bg-muted font-bold text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -1072,7 +1057,7 @@ export function AcademicWorkbench() {
                 <span className="text-xs font-bold text-foreground">
                   شواهد یافت‌شده ({toPersianDigits(kwicRows.length)} مورد برای «{kwicTerm}»):
                 </span>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   مرتب‌شده بر پایه {kwicSort === "right" ? "بافت راست" : kwicSort === "left" ? "بافت چپ" : "شاعر"}
                 </span>
               </div>
@@ -1086,16 +1071,16 @@ export function AcademicWorkbench() {
                     >
                       <div className="flex-1 flex items-center justify-center gap-2 font-naskh text-base">
                         <span className="text-muted-foreground text-left flex-1" dir="rtl">
-                          {row.left || "—"}
+                          {row.left || "ندارد"}
                         </span>
                         <span className="px-2.5 py-0.5 rounded bg-primary/15 text-primary font-bold border border-primary/30">
                           {row.hit}
                         </span>
                         <span className="text-muted-foreground text-right flex-1" dir="rtl">
-                          {row.right || "—"}
+                          {row.right || "ندارد"}
                         </span>
                       </div>
-                      <div className="text-[11px] text-muted-foreground shrink-0 flex items-center gap-2 border-t md:border-t-0 md:border-r border-border/60 pt-2 md:pt-0 md:pr-3">
+                      <div className="text-xs text-muted-foreground shrink-0 flex items-center gap-2 border-t md:border-t-0 md:border-r border-border/60 pt-2 md:pt-0 md:pr-3">
                         <Link
                           href={`/p/${encodeURIComponent(row.workId)}`}
                           className="text-primary hover:underline font-medium"
@@ -1121,11 +1106,11 @@ export function AcademicWorkbench() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-foreground">تحلیل بسامد واژگان، تنوع گونه–توکن (TTR) و بوروز دلتا</span>
-                <p className="text-[11px] text-muted-foreground">استخراج پرکاربردترین واژگان کلیدی، ریشه‌یابی صرفی و سنجش فاصله سبکی میان شاعران.</p>
+                <p className="text-xs text-muted-foreground">استخراج پرکاربردترین واژگان کلیدی، ریشه‌یابی صرفی و سنجش فاصله سبکی میان شاعران.</p>
               </div>
 
               <div className="flex items-center gap-3">
-                <label className="text-[11px] text-muted-foreground inline-flex items-center gap-1.5 cursor-pointer">
+                <label className="text-xs text-muted-foreground inline-flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={freqStem}
@@ -1160,7 +1145,7 @@ export function AcademicWorkbench() {
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="w-10 text-left font-mono text-[11px] text-muted-foreground" dir="ltr">
+                        <span className="w-10 text-left font-mono text-xs text-muted-foreground" dir="ltr">
                           {toPersianDigits(count)}
                         </span>
                       </div>
@@ -1177,17 +1162,17 @@ export function AcademicWorkbench() {
                     <div key={idx} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-naskh font-medium text-foreground">{p.poet}</span>
-                        <span className="font-mono text-teal-600 dark:text-teal-400 font-bold" dir="ltr">
+                        <span className="font-mono text-muted-foreground font-bold" dir="ltr">
                           {p.ttr.toFixed(3)}
                         </span>
                       </div>
                       <div className="h-2 rounded-full bg-muted/40 overflow-hidden">
                         <div
-                          className="h-full bg-teal-500 rounded-full"
+                          className="h-full bg-syl-short rounded-full"
                           style={{ width: `${p.ttr * 100}%` }}
                         />
                       </div>
-                      <div className="text-[10px] text-muted-foreground flex justify-between font-mono" dir="ltr">
+                      <div className="text-xs text-muted-foreground flex justify-between font-mono" dir="ltr">
                         <span>{toPersianDigits(p.types)} types</span>
                         <span>{toPersianDigits(p.words)} tokens</span>
                       </div>
@@ -1200,13 +1185,13 @@ export function AcademicWorkbench() {
             {/* ماتریس فاصله بوروز دلتا (Burrows' Delta) */}
             <div className="border border-border rounded-lg bg-background p-4 space-y-3">
               <span className="text-xs font-bold text-foreground block">ماتریس فاصله سبک‌شناختی بوروز دلتا (Burrows' Delta):</span>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 مقدار کمتر نشان‌دهنده نزدیکی سبکی بیشتر است. قطر اصلی صفر است.
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-center text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-border/60 text-muted-foreground text-[11px]">
+                    <tr className="border-b border-border/60 text-muted-foreground text-xs">
                       <th className="p-2">شاعر</th>
                       {DELTA_POETS.map((p) => (
                         <th key={p} className="p-2 font-naskh font-semibold text-foreground">{p}</th>
@@ -1224,12 +1209,12 @@ export function AcademicWorkbench() {
                               i === j
                                 ? "text-muted-foreground opacity-50"
                                 : val < 0.5
-                                ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold"
+                                ? "bg-primary/10 text-primary font-bold"
                                 : "text-foreground"
                             }`}
                             dir="ltr"
                           >
-                            {i === j ? "—" : val.toFixed(2)}
+                            {i === j ? "" : val.toFixed(2)}
                           </td>
                         ))}
                       </tr>
@@ -1247,7 +1232,7 @@ export function AcademicWorkbench() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-foreground">بیت‌یاب مخدوش با جستجوی هیبریدی و فاصله لون‌اشتاین</span>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   بازیابی بیت کامل و اصیل از روی قطعات بریده‌شده، حافظه‌ای ناقص یا دارای غلط‌های املایی.
                 </p>
               </div>
@@ -1277,13 +1262,13 @@ export function AcademicWorkbench() {
 
               {/* نمونه‌های آماده */}
               <div className="flex flex-wrap items-center gap-1.5 mt-2.5 text-xs">
-                <span className="text-muted-foreground text-[11px]">شواهد آزمایشی:</span>
+                <span className="text-muted-foreground text-xs">شواهد آزمایشی:</span>
                 {SAMPLE_DAMAGED_VERSES.map((sv, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => handleSearchDamaged(sv.damaged)}
-                    className="px-2.5 py-1 rounded border border-border bg-muted/20 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors text-[11px] font-naskh"
+                    className="px-2.5 py-1 rounded border border-border bg-muted/20 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors text-xs font-naskh"
                   >
                     «{sv.damaged}»
                   </button>
@@ -1302,7 +1287,7 @@ export function AcademicWorkbench() {
                         {matchResult.poet}
                       </span>
                     </div>
-                    <Badge variant="outline" className="text-[11px] border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/5">
+                    <Badge variant="outline" className="text-xs border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/5">
                       تطبیق قطعی با نسخه مرجع
                     </Badge>
                   </div>
@@ -1315,7 +1300,7 @@ export function AcademicWorkbench() {
                   </div>
 
                   <div className="flex items-center justify-between pt-2 text-xs">
-                    <span className="text-muted-foreground font-mono text-[11px]" dir="ltr">
+                    <span className="text-muted-foreground font-mono text-xs" dir="ltr">
                       {matchResult.id}
                     </span>
                     <Link
@@ -1330,7 +1315,7 @@ export function AcademicWorkbench() {
                   {/* سایر کاندیداها (Top 5 Candidates) */}
                   {candidates.length > 1 && (
                     <div className="pt-4 border-t border-border/60 space-y-2">
-                      <span className="text-[11px] font-semibold text-muted-foreground block">
+                      <span className="text-xs font-semibold text-muted-foreground block">
                         سایر کاندیداهای احتمالی ({toPersianDigits(candidates.length - 1)} مورد):
                       </span>
                       <div className="space-y-1.5">
@@ -1342,9 +1327,9 @@ export function AcademicWorkbench() {
                           >
                             <div className="space-y-0.5 truncate max-w-[80%]">
                               <span className="font-naskh text-foreground block truncate">{cand.real}</span>
-                              <span className="text-[10px] text-muted-foreground">{cand.poet} — {cand.id}</span>
+                              <span className="text-xs text-muted-foreground">{cand.poet}، {cand.id}</span>
                             </div>
-                            <span className="font-mono text-teal-600 dark:text-teal-400 text-xs shrink-0" dir="ltr">
+                            <span className="font-mono text-muted-foreground text-xs shrink-0" dir="ltr">
                               {toPersianDigits(Math.round((cand.similarity || 0.8) * 100))}٪
                             </span>
                           </div>
@@ -1377,7 +1362,7 @@ export function AcademicWorkbench() {
                   <SelectContent dir="rtl" className="max-h-64">
                     {CITATION_WORKS.map((w, idx) => (
                       <SelectItem key={idx} value={String(idx)} className="text-xs font-naskh">
-                        {w.poetName} — {w.title} ({w.collection})
+                        {w.poetName}، {w.title} ({w.collection})
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -1458,7 +1443,7 @@ export function AcademicWorkbench() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-foreground">آزمون‌ساز خودکار از پیکره دیوان‌ها و صدور Moodle XML / GIFT</span>
-                <p className="text-[11px] text-muted-foreground">طراحی سؤالات جای خالی ردیف، ترتیب مصراع‌ها و تشخیص بحر با صدور به سامانه‌های آموزش مجازی.</p>
+                <p className="text-xs text-muted-foreground">طراحی سؤالات جای خالی ردیف، ترتیب مصراع‌ها و تشخیص بحر با صدور به سامانه‌های آموزش مجازی.</p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -1541,7 +1526,7 @@ export function AcademicWorkbench() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {generatedQuizzes.map((q, idx) => (
                   <div key={idx} className="p-3.5 rounded-lg border border-border bg-background space-y-2 text-xs">
-                    <div className="flex items-center justify-between text-[11px] text-muted-foreground border-b border-border/50 pb-1.5 font-mono">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground border-b border-border/50 pb-1.5 font-mono">
                       <span>سؤال {toPersianDigits(idx + 1)} · {q.kind}</span>
                       <span className="text-emerald-600 dark:text-emerald-400 font-sans">پاسخ: {q.answer}</span>
                     </div>
@@ -1561,7 +1546,7 @@ export function AcademicWorkbench() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
               <div className="space-y-0.5">
                 <span className="text-xs font-bold text-foreground">کنسول زنده اجرای اندپوینت‌های API</span>
-                <p className="text-[11px] text-muted-foreground">اجرای زنده درخواست‌ها و سنجش زمان پاسخ در محیط واقعی بدون نیاز به ابزارهای جانبی.</p>
+                <p className="text-xs text-muted-foreground">اجرای زنده درخواست‌ها و سنجش زمان پاسخ در محیط واقعی بدون نیاز به ابزارهای جانبی.</p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -1595,7 +1580,7 @@ export function AcademicWorkbench() {
                     setConsoleOutput(null)
                     setConsoleLatency(null)
                   }}
-                  className={`px-2.5 py-1 rounded border text-[11px] transition-colors ${
+                  className={`px-2.5 py-1 rounded border text-xs transition-colors ${
                     consoleEndpoint === item.ep
                       ? "border-primary bg-primary/10 text-primary font-bold"
                       : "border-border bg-muted/20 text-muted-foreground hover:text-foreground"
@@ -1608,7 +1593,7 @@ export function AcademicWorkbench() {
 
             {/* آدرس بار و ورودی */}
             <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-muted/25 border border-border text-xs font-mono" dir="ltr">
-              <Badge variant="outline" className="font-mono text-[10px] bg-background font-bold shrink-0">
+              <Badge variant="outline" className="font-mono text-xs bg-background font-bold shrink-0">
                 GET
               </Badge>
               <input
@@ -1621,7 +1606,7 @@ export function AcademicWorkbench() {
 
             {/* خروجی پاسخ JSON */}
             <div className="border border-stone-800 rounded-lg overflow-hidden bg-stone-950 text-stone-100 flex flex-col">
-              <div className="px-3 py-2 border-b border-stone-800 bg-stone-900/90 flex items-center justify-between text-[11px] font-mono text-stone-400">
+              <div className="px-3 py-2 border-b border-stone-800 bg-stone-900/90 flex items-center justify-between text-xs font-mono text-stone-400">
                 <span>application/json; charset=utf-8</span>
                 <div className="flex items-center gap-2">
                   {consoleLatency !== null && (

@@ -1,5 +1,5 @@
-import type { Request, Response, RouteParams, RouteHandler } from './types';
-import { engine } from './instance';
+import { jsonBody, type TighEngine, type TighRequest, type TighResponse } from 'tigh';
+import { ENGINE_NAME, ENGINE_VERSION } from './version';
 import {
   getQuotes,
   getQuotesByPoet,
@@ -24,20 +24,17 @@ import type { LineMode } from '@/lib/data/poem-lines';
 // هر مسیر هم‌زمان با OPTIONS ثبت می‌شود تا پیش‌پرواز (preflight) CORS پاسخ دهد.
 // ============================================================================
 
-function sp(req: Request): URLSearchParams {
+type RouteHandler = (req: TighRequest) => TighResponse;
+
+function sp(req: TighRequest): URLSearchParams {
   return new URLSearchParams(req.query as Record<string, string>);
 }
 
-function json(body: unknown, status = 200, extra: Record<string, string> = {}): Response {
-  return {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
-      ...extra,
-    },
-    body,
-  };
+function json(body: unknown, status = 200, extra: Record<string, string> = {}): TighResponse {
+  return jsonBody(body, status, {
+    'cache-control': 'public, s-maxage=60, stale-while-revalidate=300',
+    ...extra,
+  });
 }
 
 function ok(data: unknown, meta: Record<string, unknown> = {}) {
@@ -48,7 +45,7 @@ function ok(data: unknown, meta: Record<string, unknown> = {}) {
 //   auto (پیش‌فرض)   شکست خط‌های واقعی، و در نبود نشانه، سطرهای بازسازی‌شده
 //   separators       فقط شکست خط‌های واقعی منبع
 //   raw              متن خام منبع بدون هیچ شکست خط افزوده
-function lineMode(req: Request): LineMode {
+function lineMode(req: TighRequest): LineMode {
   const value = String(req.query.lines ?? '').toLowerCase();
   if (value === 'raw' || value === 'original') return 'raw';
   if (value === 'separators' || value === 'split') return 'separators';
@@ -56,17 +53,17 @@ function lineMode(req: Request): LineMode {
 }
 
 // تبدیل آیتم‌های داخلی مخزن به شکل قابل انتشار در پاسخ
-function present(req: Request, quotes: NormalizedQuote[]): { data: Record<string, unknown>[]; lineMode: LineMode } {
+function present(req: TighRequest, quotes: NormalizedQuote[]): { data: Record<string, unknown>[]; lineMode: LineMode } {
   const mode = lineMode(req);
   return { data: presentQuotes(quotes, mode), lineMode: mode };
 }
 
-// ثبت GET و OPTIONS برای یک مسیر با بهره‌گیری از کش LRU و مدار شکن موتور
-function reg(path: string, handler: RouteHandler, ttl = 60000, cache = true): void {
-  engine.get(path, handler, cache ? { cache: { ttl } } : undefined);
-}
+export function registerRoutes(engine: TighEngine): void {
+  // پاسخ مسیرها در کش موتور می‌ماند، مگر cache برابر false باشد.
+  const reg = (path: string, handler: RouteHandler, ttl = 60000, cache = true) => {
+    engine.get(path, handler, cache ? { cache: { ttl } } : undefined);
+  };
 
-export function registerRoutes(): void {
   reg('/api/quotes', (req) => {
     const r = getQuotes(sp(req));
     const p = present(req, r.data);
@@ -130,7 +127,7 @@ export function registerRoutes(): void {
   });
 
   reg('/api/quotes/category/[category]', (req) => {
-    const params = req.params as RouteParams;
+    const { params } = req;
     const r = getByCategory(String(params.category), sp(req));
     const p = present(req, r.data);
     return ok(p.data, {
@@ -144,7 +141,7 @@ export function registerRoutes(): void {
   });
 
   reg('/api/quotes/[poet]', (req) => {
-    const params = req.params as RouteParams;
+    const { params } = req;
     const r = getQuotesByPoet(String(params.poet), sp(req));
     const p = present(req, r.data);
     return ok(p.data, {
@@ -173,13 +170,13 @@ export function registerRoutes(): void {
     const metrics = engine.flushMetrics();
     const response = ok(s, {
       engine: {
-        name: 'تیغ',
-        version: '0.0.1-beta',
+        name: ENGINE_NAME,
+        version: ENGINE_VERSION,
         cache: { size: cache.size, hitRate: cache.hitRate, hits: cache.hits, misses: cache.misses },
         requests: metrics.requests.total,
         uptimeMs: metrics.uptime,
         instanceId: metrics.instanceId,
-        collectionScope: metrics.collectionScope,
+        collectionScope: 'process-instance',
       },
       dataIntegrity: {
         nonPoetryRaw: s.nonPoetryRaw,
@@ -188,7 +185,7 @@ export function registerRoutes(): void {
         status: s.nonPoetryDropped > 0 ? 'تمیزسازی خودکار اعمال شد' : 'سالم',
       },
     });
-    return { ...response, headers: { ...response.headers, 'Cache-Control': 'no-store' } };
+    return { ...response, headers: { ...response.headers, 'cache-control': 'no-store' } };
   }, 60000, false);
 
   reg('/api/health', () => {
@@ -197,9 +194,9 @@ export function registerRoutes(): void {
     const response = ok(
       {
         status: 'ok',
-        engine: 'تیغ/0.0.1-beta',
+        engine: `${ENGINE_NAME}/${ENGINE_VERSION}`,
         instanceId: metrics.instanceId,
-        collectionScope: metrics.collectionScope,
+        collectionScope: 'process-instance',
         uptimeMs: metrics.uptime,
         datasets: {
           poetry: s.poetry,
@@ -213,6 +210,6 @@ export function registerRoutes(): void {
       },
       {},
     );
-    return { ...response, headers: { ...response.headers, 'Cache-Control': 'no-store' } };
+    return { ...response, headers: { ...response.headers, 'cache-control': 'no-store' } };
   }, 60000, false);
 }

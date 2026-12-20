@@ -1,8 +1,22 @@
 import { describe, test, expect } from "bun:test";
-import { TighRouter } from "../lib/engine/router";
-import { TighCache } from "../lib/engine/cache";
-import { TighRateLimiter } from "../lib/engine/rate-limiter";
-import { TighCircuitBreaker } from "../lib/engine/circuit-breaker";
+import { readFileSync } from "node:fs";
+import { TighCache, TighCircuitBreaker, TighRateLimiter, TighRouter } from "tigh";
+import { createNextHandler, engine } from "../lib/engine/instance";
+import { ENGINE_VERSION } from "../lib/engine/version";
+
+describe("engine wiring", () => {
+  test("the reported version matches the installed package", () => {
+    const pkg = JSON.parse(readFileSync("node_modules/tigh/package.json", "utf8"));
+    expect(ENGINE_VERSION).toBe(pkg.version);
+  });
+
+  test("HEAD answers like GET without a body", async () => {
+    const handler = createNextHandler(engine);
+    const res = await handler(new Request("http://localhost/api/health", { method: "HEAD" }));
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe("");
+  });
+});
 
 describe("TighRouter", () => {
   test("matches exact static route", () => {

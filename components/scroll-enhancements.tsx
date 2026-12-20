@@ -30,7 +30,7 @@ export function ScrollEnhancements() {
     <>
       {/* Top Gold Progress Bar */}
       <div
-        className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-amber-600 to-amber-400 z-[9999] transition-all duration-100"
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-syl-long z-[9999] transition-all duration-100"
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
@@ -40,7 +40,7 @@ export function ScrollEnhancements() {
         type="button"
         onClick={scrollToTop}
         aria-label="بازگشت به ابتدای صفحه"
-        className={`fixed bottom-6 left-6 z-40 p-2.5 rounded-full border border-border bg-card/90 backdrop-blur-md text-muted-foreground hover:text-foreground hover:border-primary/50 shadow-lg transition-all duration-300 ${
+        className={`fixed bottom-6 left-6 z-40 p-2.5 rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-primary/50 shadow-lg transition-all duration-300 ${
           showToTop
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-4 pointer-events-none"

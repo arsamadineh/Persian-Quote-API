@@ -4,7 +4,7 @@ const SITE_URL = "https://pq.adicon.ir"
 const PAGE_URL = `${SITE_URL}/contribute`
 
 export const metadata: Metadata = {
-  title: "مشارکت — شعر جدید اضافه کنید",
+  title: "مشارکت در مجموعه شعر",
   description:
     "شعر جدید به پایگاه داده اشعار فارسی اضافه کنید. فرم ساده برای افزودن شعر، شاعر، منبع، و دسته‌بندی. هر مشارکت یک Pull Request در گیت‌هاب ایجاد می‌کند.",
   keywords: [
@@ -37,7 +37,7 @@ const jsonLd = {
       isPartOf: { "@id": `${SITE_URL}#website` },
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/og-image.svg`,
+        url: `${SITE_URL}/og-image.png`,
       },
     },
     {

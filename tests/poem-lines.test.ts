@@ -125,7 +125,6 @@ describe("پاسخ اندپوینت شعر نو", () => {
   const call = async (query: string) => {
     const response = await handler(
       new Request(`http://localhost/api/quotes/shereno?${query}`),
-      { params: Promise.resolve({}) },
     );
     return response.json() as Promise<any>;
   };

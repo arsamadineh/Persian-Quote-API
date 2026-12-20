@@ -52,7 +52,7 @@ web
 ## Evidence on Hand
 
 - مجموعه پرونده‌های خام داده ساختاریافته در `lib/data/` (`hafez.json`, `shereno.json`, `poetry-quotes.json`, `non-poetry-quotes.json`).
-- مستندات اعتبارسنجی و وضعیت ارزیابی در `STATUS.md`, `ARCHITECTURE.md`, `PROJECT_SUMMARY.md`.
+- مستندات اعتبارسنجی و وضعیت ارزیابی در `STATUS.md` و `ARCHITECTURE.md`.
 - مجموعه آزمون‌ها و قراردادهای اعتبارسنجی در `contracts/`, `tests/` و `pipeline/`.
 - رابط کاربری پرتال پیاده‌سازی‌شده با Next.js 15 و React 19 در `app/`.
 

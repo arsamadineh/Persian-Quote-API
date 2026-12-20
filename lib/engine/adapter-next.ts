@@ -1,83 +1,22 @@
-import type { Tigh } from './engine';
-import type { HttpMethod, Request as TighRequest } from './types';
+import type { Engine } from 'tigh';
 
-export function createNextHandler(engine: Tigh) {
-  return async function handleRequest(
-    request: Request,
-    context?: { params?: Promise<Record<string, string>> }
-  ): Promise<Response> {
-    const url = new URL(request.url);
-    const method = request.method as HttpMethod;
+/**
+ * موتور /api را به مسیرهای App Router وصل می‌کند.
+ * خطای مسیر ناشناخته به همان شکل قدیمی /api برمی‌گردد تا کلاینت‌های موجود تغییری نبینند.
+ */
+export function createNextHandler(engine: Engine) {
+  return async function handleRequest(request: Request): Promise<Response> {
+    const response = await engine.fetch(request);
+    const isUnknownRoute =
+      response.status === 404 &&
+      response.headers.get('content-type')?.startsWith('application/problem+json');
+    if (!isUnknownRoute) return response;
 
-    let params: Record<string, string> = {};
-    if (context?.params) {
-      params = await context.params;
-    }
-
-    const query: Record<string, string> = {};
-    url.searchParams.forEach((value, key) => {
-      query[key] = value;
-    });
-
-    const headers: Record<string, string> = {};
-    request.headers.forEach((value, key) => {
-      headers[key] = value;
-    });
-
-    let body: unknown = undefined;
-    if (method !== 'GET' && method !== 'HEAD') {
-      try {
-        const contentType = headers['content-type'] || '';
-        if (contentType.includes('application/json')) {
-          body = await request.json();
-        } else if (contentType.includes('form-data') || contentType.includes('x-www-form-urlencoded')) {
-          body = await request.formData();
-        } else {
-          body = await request.text();
-        }
-      } catch {
-        body = undefined;
-      }
-    }
-
-    const tighReq: TighRequest = {
-      method,
-      path: url.pathname,
-      headers,
-      query,
-      params,
-      body,
-      ip: headers['x-forwarded-for'] || headers['x-real-ip'] || '127.0.0.1',
-      timestamp: Date.now(),
-    };
-
-    const tighRes = await engine.handle(method, url.pathname, tighReq);
-
-    const responseHeaders = new Headers();
-    for (const [key, value] of Object.entries(tighRes.headers)) {
-      if (value !== undefined && value !== null) {
-        responseHeaders.set(key, String(value));
-      }
-    }
-
-    if (!responseHeaders.has('Content-Type')) {
-      responseHeaders.set('Content-Type', 'application/json');
-    }
-
-    let responseBody: string | null = null;
-    if (tighRes.body !== null && tighRes.body !== undefined) {
-      if (typeof tighRes.body === 'string') {
-        responseBody = tighRes.body;
-      } else if (tighRes.body instanceof Uint8Array) {
-        return new Response(tighRes.body, { status: tighRes.status, headers: responseHeaders });
-      } else {
-        responseBody = JSON.stringify(tighRes.body);
-      }
-    }
-
-    return new Response(responseBody, {
-      status: tighRes.status,
-      headers: responseHeaders,
-    });
+    const headers = new Headers(response.headers);
+    headers.set('content-type', 'application/json');
+    const body = request.method === 'HEAD'
+      ? null
+      : JSON.stringify({ error: 'Not Found', message: 'Route not found' });
+    return new Response(body, { status: 404, headers });
   };
 }

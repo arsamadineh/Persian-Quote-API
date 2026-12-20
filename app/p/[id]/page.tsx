@@ -22,9 +22,9 @@ export async function generateMetadata({
   const poem = (await res.json()) as any
   const firstLine = poem.stanzas?.[0]?.[0] || ""
   return {
-    title: `${poem.title} — ${poem.poet_name}`,
+    title: `${poem.title} از ${poem.poet_name}`,
     description: firstLine
-      ? `${poem.title} از ${poem.poet_name}: «${firstLine}» — همراه با تقطیع عروضی، وزن، قافیه و استناد علمی.`
+      ? `${poem.title} از ${poem.poet_name}: «${firstLine}» متن کامل، تقطیع و استناد.`
       : `${poem.title} اثر ${poem.poet_name} در گنجینه اشعار فارسی.`,
   }
 }

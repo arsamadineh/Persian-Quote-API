@@ -86,7 +86,7 @@ export async function e2eFetch(pathAndQuery: string, options: RequestOptions = {
   }
 
   // All other routes are handled by Tigh engine adapter
-  return engineHandler(stdRequest, { params: Promise.resolve({}) });
+  return engineHandler(stdRequest);
 }
 
 /**

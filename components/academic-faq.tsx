@@ -51,25 +51,20 @@ export function AcademicFaq() {
   }
 
   return (
-    <section id="faq" className="py-14 md:py-20 px-4 border-b border-border bg-muted/10">
+    <section id="faq" className="px-4 py-16 md:py-24 bg-secondary/50">
       <div className="container mx-auto max-w-4xl text-right" dir="rtl">
         {/* Section Header */}
         <div className="max-w-2xl mb-8">
-          <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-amber-600 dark:text-amber-400 uppercase mb-2">
-            <span>۰۶</span>
-            <span className="w-8 h-px bg-amber-500/40"></span>
-            <span>پرسش‌های متداول</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3 font-naskh text-foreground">
+          <h2 className="mb-3 font-kufi text-2xl font-bold leading-relaxed text-foreground md:text-3xl md:leading-relaxed">
             پیش از آغاز ترم تحصیلی و کار پژوهشی
           </h2>
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          <p className="text-base text-muted-foreground">
             پاسخ به متداول‌ترین پرسش‌های اساتید، دانشجویان ادبیات و پژوهشگران پردازش زبان طبیعی درباره اعتبارسنجی علمی، دسترسی رایگان و قالب‌های استاندارد.
           </p>
         </div>
 
         {/* FAQ Accordion */}
-        <div className="rounded-xl border border-border bg-card overflow-hidden divide-y divide-border/60 shadow-2xs">
+        <div className="divide-y divide-border border-y border-border">
           {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx
             return (
@@ -77,10 +72,10 @@ export function AcademicFaq() {
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-right hover:bg-muted/20 transition-colors"
+                  className="w-full flex items-center justify-between gap-4 py-5 text-right hover:text-primary transition-colors"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-bold text-xs sm:text-sm text-foreground font-naskh leading-relaxed">
+                  <span className="font-semibold text-base">
                     {faq.question}
                   </span>
                   <div className={`p-1 rounded-md text-muted-foreground transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180 text-primary" : ""}`}>
@@ -89,7 +84,7 @@ export function AcademicFaq() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-4 pb-5 pt-1 sm:px-5 text-xs sm:text-sm text-muted-foreground leading-relaxed font-sans border-t border-border/30 bg-muted/10">
+                  <div className="max-w-[70ch] pb-6 text-base text-muted-foreground">
                     {faq.answer}
                   </div>
                 )}

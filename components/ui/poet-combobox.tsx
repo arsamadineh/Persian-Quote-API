@@ -20,7 +20,7 @@ interface PoetComboboxProps {
 }
 
 // کامبوباکس جستجوشونده برای لیست طولانی شاعران.
-// بدون وابستگی جدید — دراپ‌داون کنترل‌شده با فیلتر زندهٔ متن فارسی.
+// بدون وابستگی جدید: دراپ‌داون کنترل‌شده با فیلتر زندهٔ متن فارسی.
 export function PoetCombobox({
   options,
   value,
@@ -94,7 +94,7 @@ export function PoetCombobox({
           <Users className="size-4 shrink-0 opacity-60" />
           <span className="truncate">{selected ? selected.label : placeholder}</span>
           {selected && typeof selected.count === "number" && (
-            <span className="shrink-0 rounded-full bg-primary/10 px-1.5 text-[10px] font-medium text-primary">
+            <span className="shrink-0 rounded-full bg-primary/10 px-1.5 text-xs font-medium text-primary">
               {selected.count.toLocaleString("fa-IR")}
             </span>
           )}
@@ -150,7 +150,7 @@ export function PoetCombobox({
                 <span className="truncate">{o.label}</span>
                 <span className="flex shrink-0 items-center gap-1.5">
                   {typeof o.count === "number" && (
-                    <span className="rounded-full bg-muted px-1.5 text-[10px] text-muted-foreground">
+                    <span className="rounded-full bg-muted px-1.5 text-xs text-muted-foreground">
                       {o.count.toLocaleString("fa-IR")}
                     </span>
                   )}
@@ -161,7 +161,7 @@ export function PoetCombobox({
           </div>
 
           {options.length > 8 && (
-            <div className="border-t border-border/60 px-3 py-1.5 text-center text-[10px] text-muted-foreground">
+            <div className="border-t border-border/60 px-3 py-1.5 text-center text-xs text-muted-foreground">
               {filtered.length} از {options.length} شاعر
             </div>
           )}

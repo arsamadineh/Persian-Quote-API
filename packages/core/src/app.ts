@@ -1,5 +1,4 @@
-import { TighEngine, jsonBody } from './server';
-import type { EngineConfig } from './types';
+import { TighEngine, jsonBody, type EngineConfig } from 'tigh';
 import {
   healthHandler,
   metaHandler,
@@ -22,13 +21,24 @@ import {
   legacyHafezHandler,
   legacyStatsHandler,
   legacyHealthHandler,
+  PROBLEM_TYPE,
 } from './routes';
 
 /**
  * Builds a fully routed TighEngine with /v1 and legacy /api routes.
  */
 export function createAppEngine(config?: Partial<EngineConfig>): TighEngine {
-  const engine = new TighEngine(config);
+  const engine = new TighEngine({
+    // این API فقط خواندنی است و CORS هم همین را اعلام می‌کند.
+    cors: {
+      origin: '*',
+      methods: ['GET', 'OPTIONS', 'HEAD'],
+      headers: ['Content-Type', 'Accept', 'X-Requested-With'],
+      maxAge: 86400,
+    },
+    problemBaseUrl: PROBLEM_TYPE,
+    ...config,
+  });
 
   // ---- /v1 ----
   engine.get('/v1/health', healthHandler, { cache: { ttl: 60000 } });
