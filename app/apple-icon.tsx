@@ -5,7 +5,6 @@ export const size = {
   height: 180,
 }
 export const contentType = "image/png"
-export const runtime = "edge"
 
 export default function AppleIcon() {
   return new ImageResponse(

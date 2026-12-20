@@ -25,6 +25,14 @@ export const CHANGE_TYPES: Record<ChangeType, { label: string; order: number }> 
 
 export const CHANGELOG: ChangelogVersion[] = [
   {
+    version: "۳.۳۶.۱",
+    isoDate: "2026-12-20",
+    date: "۲۹ آذر ۱۴۰۵",
+    changes: [
+      { type: "changed", description: "آیکون‌های سایت دیگر به محیط اجرای Edge که منسوخ شده است وابسته نیستند." },
+    ],
+  },
+  {
     version: "۳.۳۶.۰",
     isoDate: "2026-12-20",
     date: "۲۹ آذر ۱۴۰۵",
